@@ -33,7 +33,8 @@
 
 :root {
   color-scheme: dark;
-  --font-body: system-ui, sans-serif;
+  --font-manrope: var(--font-manrope-latin), var(--font-manrope-cyrillic);
+  --font-body: var(--font-manrope), var(--font-alexandria), system-ui, sans-serif;
   --font-heading: var(--font-body);
   --radius: 0.5rem;
   --background: #111215;

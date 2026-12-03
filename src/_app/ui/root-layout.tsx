@@ -7,6 +7,7 @@ import { sitePath } from "@/shared/routes/paths";
 import { AudioPlayer } from "@/widgets/audio-player";
 import { SiteFooter } from "@/widgets/site-footer";
 import { SiteNavigation } from "@/widgets/site-navigation";
+import { fontVariables } from "./fonts";
 import { UiProviders } from "./ui-providers";
 import "./globals.css";
 
@@ -19,7 +20,7 @@ export async function RootLayout({ children, locale }: { children: ReactNode; lo
   const home = sitePath(locale);
 
   return (
-    <html lang={locale} dir={direction} className="dark">
+    <html lang={locale} dir={direction} className={`dark ${fontVariables}`}>
       <body className="flex min-h-screen flex-col">
         <UiProviders direction={direction}>
           <a href="#main-content" className="sr-only z-50 focus:not-sr-only focus:absolute focus:start-3 focus:top-3 focus:rounded-md focus:bg-card focus:px-4 focus:py-3">

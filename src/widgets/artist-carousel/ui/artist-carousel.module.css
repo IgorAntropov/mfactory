@@ -25,6 +25,13 @@
 .section-head { padding-block-start: clamp(2.4rem, 6vw, 5.25rem); }
 .section-title { font-size: clamp(2.65rem, 8.5vw, 7rem); font-weight: 740; line-height: .96; letter-spacing: -.058em; }
 .section-title span { color: var(--accent); }
+.section-title:dir(rtl),
+.artist-name:dir(rtl),
+.track-header h3:dir(rtl),
+.dialog-copy h2:dir(rtl) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
 .direction {
   inline-size: 2.75rem;
   block-size: 2.75rem;

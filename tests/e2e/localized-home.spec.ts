@@ -29,6 +29,37 @@ for (const { locale, direction, title } of pages) {
       await page.evaluate(() => window.innerWidth),
     );
   });
+
+  test(`loads only the fonts used on the ${locale} home page`, async ({ page }) => {
+    const requests = new Set<string>();
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") requests.add(request.url());
+    });
+
+    await page.goto(`/${locale}`);
+    const { status, preloaded } = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const style = getComputedStyle(document.documentElement);
+      const normalize = (family: string) => family.trim().replace(/^['"]|['"]$/g, "");
+      const faces = new Map(Array.from(document.fonts, (face) => [normalize(face.family), face.status]));
+      return {
+        status: ["--font-manrope-latin", "--font-manrope-cyrillic", "--font-alexandria"].map((name) =>
+          faces.get(normalize(style.getPropertyValue(name))),
+        ),
+        preloaded: Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]'), (link) => link.href),
+      };
+    });
+
+    expect(status).toEqual(["loaded", locale === "ru" ? "loaded" : "unloaded", locale === "ar" ? "loaded" : "unloaded"]);
+    expect(requests.size).toBe(locale === "en" ? 1 : 2);
+    expect(preloaded).toHaveLength(1);
+    expect(requests.has(preloaded[0])).toBe(true);
+    for (const address of requests) {
+      const font = new URL(address);
+      expect(font.origin).toBe(new URL(page.url()).origin);
+      expect(font.pathname).toMatch(/\.woff2$/);
+    }
+  });
 }
 
 test("returns 404 for an unsupported locale", async ({ request }) => {

@@ -15,7 +15,11 @@ type HeadingProps = ComponentProps<"h1"> & {
 export function Heading({ as: Element, variant = "section", className, ...props }: HeadingProps) {
   return (
     <Element
-      className={cn("font-display font-semibold text-balance", headingStyles[variant], className)}
+      className={cn(
+        "font-display font-semibold text-balance [&:dir(rtl)]:leading-[1.35] [&:dir(rtl)]:tracking-normal",
+        headingStyles[variant],
+        className,
+      )}
       {...props}
     />
   );

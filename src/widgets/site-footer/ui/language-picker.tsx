@@ -61,7 +61,7 @@ export function LanguagePicker({ locale, locales, label, preferenceHref, prefere
         id="footer-languages"
         action="/locale-preference"
         method="post"
-        className="absolute inset-e-0 bottom-full z-30 mb-2 grid w-64 max-w-[calc(100vw-2.5rem)] gap-1 rounded-lg border bg-popover p-2 text-sm text-popover-foreground shadow-lg"
+        className="absolute inset-e-0 bottom-full z-30 mb-2 hidden w-64 max-w-[calc(100vw-2.5rem)] gap-1 rounded-lg border bg-popover p-2 text-sm text-popover-foreground shadow-lg group-open:grid"
         onSubmit={() => {
           if (destination.current) destination.current.value = window.location.pathname + window.location.search + window.location.hash;
         }}
