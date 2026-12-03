@@ -8,6 +8,7 @@
     "latestReleases": "أحدث الإصدارات",
     "trackSelection": "مختارات موسيقية",
     "contacts": "التواصل",
+    "socialLinks": "وسائل التواصل الاجتماعي",
     "collaboration": "التعاون",
     "booking": "الحجوزات",
     "demos": "إرسال المقاطع التجريبية"
@@ -15,10 +16,7 @@
   "ArtistCarousel": {
     "artists": "الفنانون",
     "demo": "كتالوج تجريبي",
-    "artistNavigation": "التنقّل بين الفنانين",
     "artistRail": "قائمة الفنانين",
-    "previous": "الفنان السابق",
-    "next": "الفنان التالي",
     "tracks": "المقطوعات",
     "genre": "النوع الموسيقي",
     "all": "الكل",
@@ -45,6 +43,7 @@
   },
   "Catalog": {
     "artists": "الفنانون",
+    "releaseArtist": "{count, plural, one {الفنان} two {الفنانان} other {الفنانون}}",
     "releases": "الإصدارات",
     "noArtists": "ستظهر ملفات الفنانين بعد نشر قائمة الفنانين.",
     "noReleases": "ستظهر الإصدارات بعد نشر الكتالوج.",

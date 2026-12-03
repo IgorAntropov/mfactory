@@ -69,6 +69,7 @@ export type CatalogTrack = {
   position: number;
   durationSeconds: number;
   version?: string;
+  cover?: string;
   audioUrl?: string;
   waveformUrl?: string;
   platforms?: readonly PlatformLink[];

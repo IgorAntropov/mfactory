@@ -8,6 +8,7 @@
     "latestReleases": "Последние релизы",
     "trackSelection": "Подборка треков",
     "contacts": "Контакты",
+    "socialLinks": "Социальные сети",
     "collaboration": "Сотрудничество",
     "booking": "Букинг",
     "demos": "Приём демо"
@@ -15,10 +16,7 @@
   "ArtistCarousel": {
     "artists": "Артисты",
     "demo": "Демонстрационный каталог",
-    "artistNavigation": "Навигация по артистам",
     "artistRail": "Лента артистов",
-    "previous": "Предыдущий артист",
-    "next": "Следующий артист",
     "tracks": "Треки",
     "genre": "Жанр",
     "all": "Все",
@@ -45,6 +43,7 @@
   },
   "Catalog": {
     "artists": "Артисты",
+    "releaseArtist": "{count, plural, =1 {Исполнитель} other {Исполнители}}",
     "releases": "Релизы",
     "noArtists": "Профили артистов появятся после публикации состава лейбла.",
     "noReleases": "Релизы появятся после публикации каталога.",

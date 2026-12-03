@@ -64,8 +64,9 @@ test("centers artists, filters tracks and restores dialog focus", async ({ page,
   await expect(dialog).toBeHidden();
   await expect(details).toBeFocused();
 
-  await section.getByRole("button", { name: "Следующий артист" }).click();
+  await expect(section.getByRole("group", { name: "Навигация по артистам" })).toHaveCount(0);
   const next = section.getByRole("button", { name: "Artist 4", exact: true });
+  await next.click();
   await expect(next).toHaveAttribute("aria-expanded", "true");
   await expect(catalog.getByText("Artist 4", { exact: true })).toBeVisible();
   if (!isMobile) {

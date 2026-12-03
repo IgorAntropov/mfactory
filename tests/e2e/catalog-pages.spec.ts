@@ -10,6 +10,7 @@ test("links artist and release pages in the current locale", async ({ page }) =>
 
   await page.getByRole("link", { name: "Artist 3 · 2026", exact: true }).click();
   await expect(page).toHaveURL(/\/ru\/releases\/3-2026$/);
+  await expect(page.getByText("Исполнитель", { exact: true })).toBeVisible();
   await expect(page.getByText("Track 3.2", { exact: true })).toBeVisible();
   expect(await page.locator("audio").getAttribute("src")).toBeNull();
   await page.getByRole("link", { name: "Artist 3", exact: true }).first().click();
@@ -20,6 +21,7 @@ test("serves Arabic catalog HTML and rejects unknown records", async ({ page, re
   const release = await page.goto("/ar/releases/3-2026");
   expect(release?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByText("الفنان", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "المقطوعات" })).toBeVisible();
   expect((await request.get("/en/artists/unknown-artist")).status()).toBe(404);
   expect((await request.get("/en/releases/unknown-release")).status()).toBe(404);

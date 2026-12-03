@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { Artist, Track } from "@/entities/catalog";
 import { cn } from "@/shared/lib/cn";
 import styles from "./artist-carousel.module.css";
-import { formatDuration } from "./track-card";
+import { formatDuration } from "@/shared/lib/format-duration";
 
 export type TrackSelection = { artist: Artist; track: Track; opener: HTMLButtonElement };
 

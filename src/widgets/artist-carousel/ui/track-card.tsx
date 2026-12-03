@@ -3,11 +3,8 @@ import { useTranslations } from "next-intl";
 import type { Artist, Track } from "@/entities/catalog";
 import { usePlayback } from "@/features/play-track";
 import { cn } from "@/shared/lib/cn";
+import { formatDuration } from "@/shared/lib/format-duration";
 import styles from "./artist-carousel.module.css";
-
-export function formatDuration(seconds: number) {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-}
 
 export function TrackCard({ artist, track, open }: {
   artist: Artist;

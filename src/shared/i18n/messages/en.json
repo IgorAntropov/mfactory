@@ -8,6 +8,7 @@
     "latestReleases": "Latest releases",
     "trackSelection": "Track selection",
     "contacts": "Contacts",
+    "socialLinks": "Social media",
     "collaboration": "Collaboration",
     "booking": "Booking",
     "demos": "Demo submissions"
@@ -15,10 +16,7 @@
   "ArtistCarousel": {
     "artists": "Artists",
     "demo": "Demo catalog",
-    "artistNavigation": "Artist navigation",
     "artistRail": "Artist carousel",
-    "previous": "Previous artist",
-    "next": "Next artist",
     "tracks": "Tracks",
     "genre": "Genre",
     "all": "All",
@@ -45,6 +43,7 @@
   },
   "Catalog": {
     "artists": "Artists",
+    "releaseArtist": "{count, plural, one {Artist} other {Artists}}",
     "releases": "Releases",
     "noArtists": "Artist profiles will appear when the roster is published.",
     "noReleases": "Releases will appear when the catalog is published.",

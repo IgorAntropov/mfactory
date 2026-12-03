@@ -28,7 +28,7 @@ const artists = Array.from({ length: 5 }, (_, artistIndex) => {
         genre,
         durationSeconds: 338,
         releaseYear: 2026,
-        cover: "covers/fixture.png",
+        cover: id === "1.2" ? "covers/alternate.png" : "covers/fixture.png",
         audioUrl: "sample.wav",
         waveformUrl: "sample.peaks.json",
       };
@@ -70,4 +70,5 @@ await Promise.all([
   writeFile(join(root, "sample.peaks.json"), JSON.stringify(peaks)),
   copyFile("public/assets/player/vinyl-blank.png", join(root, "portraits/fixture.png")),
   copyFile("public/assets/player/vinyl-blank.png", join(root, "covers/fixture.png")),
+  copyFile("public/assets/player/deck.png", join(root, "covers/alternate.png")),
 ]);

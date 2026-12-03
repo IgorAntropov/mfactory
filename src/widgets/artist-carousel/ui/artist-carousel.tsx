@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -28,18 +28,8 @@ export function ArtistCarousel({ artists, featuredIndex, direction }: {
   return (
     <section className={styles.section} aria-labelledby="artist-carousel-title">
       <div className={cn(styles["section-head"], styles.wrap)}>
-        <div>
-          <h2 id="artist-carousel-title" className={styles["section-title"]}>{t("artists")}<span aria-hidden="true">.</span></h2>
-          <p className={styles.prototype}>{t("demo")}</p>
-        </div>
-        <div className={styles.navigation} role="group" aria-label={t("artistNavigation")}>
-          <button type="button" className={styles.direction} aria-label={t("previous")} onClick={() => select(active - 1)} disabled={active === 0}>
-            <ArrowLeft size={18} aria-hidden="true" />
-          </button>
-          <button type="button" className={styles.direction} aria-label={t("next")} onClick={() => select(active + 1)} disabled={active === artists.length - 1}>
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
-        </div>
+        <h2 id="artist-carousel-title" className={styles["section-title"]}>{t("artists")}<span aria-hidden="true">.</span></h2>
+        <p className={styles.prototype}>{t("demo")}</p>
       </div>
       <div className={styles["artist-stage"]}>
         <div className={styles["artist-rail"]} ref={railRef} role="group" aria-label={t("artistRail")} onKeyDown={onKeyDown}>

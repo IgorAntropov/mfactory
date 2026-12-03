@@ -1,8 +1,9 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { getCatalog, getPreviewCatalog, getPreviewLanding } from "@/entities/catalog/index.server";
+import { getCatalog, getPreviewCatalog, getPreviewLanding, label } from "@/entities/catalog/index.server";
 import { Heading } from "@/shared/ui";
 import { ArtistCarousel } from "@/widgets/artist-carousel";
+import { HomeContacts } from "./home-contacts";
 import { HomeSections } from "./home-sections";
 
 export async function HomePage() {
@@ -39,6 +40,7 @@ export async function HomePage() {
         </Heading>
       </div>
       {artists}
+      <HomeContacts locale={locale} links={label.contacts} />
     </main>
   );
 }

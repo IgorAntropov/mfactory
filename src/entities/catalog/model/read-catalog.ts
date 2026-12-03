@@ -47,6 +47,7 @@ function fromPreview(artists: readonly Artist[], locale: Locale): CatalogContent
           genre: track.genre,
           position: index + 1,
           durationSeconds: track.durationSeconds,
+          cover: track.cover,
           audioUrl: track.audioUrl,
           waveformUrl: track.waveformUrl,
           platforms: track.platforms,

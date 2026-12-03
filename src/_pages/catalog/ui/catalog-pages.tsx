@@ -6,6 +6,7 @@ import type { CatalogArtist, CatalogRelease, CatalogTrack, LocalizedText, Platfo
 import { getCatalog } from "@/entities/catalog/index.server";
 import { TrackPlayButton } from "@/features/play-track";
 import type { Locale } from "@/shared/i18n/routing";
+import { formatDuration } from "@/shared/lib/format-duration";
 import { sitePath } from "@/shared/routes/paths";
 import { Heading, Text } from "@/shared/ui";
 
@@ -114,8 +115,6 @@ async function TrackList({ tracks, artists, releases, locale }: {
     <ol className="divide-y border-y">
       {tracks.map((track) => {
         const credits = artists.filter(({ id }) => track.artistIds.includes(id));
-        const minutes = Math.floor(track.durationSeconds / 60);
-        const seconds = String(track.durationSeconds % 60).padStart(2, "0");
         return (
           <li key={track.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3">
             <div className="grid min-w-0 gap-1">
@@ -125,7 +124,7 @@ async function TrackList({ tracks, artists, releases, locale }: {
               <PlatformLinks links={track.platforms} title={t("platforms")} />
             </div>
             <div className="flex items-center gap-2">
-              <bdi className="text-sm tabular-nums text-muted-foreground">{minutes}:{seconds}</bdi>
+              <bdi className="text-sm tabular-nums text-muted-foreground">{formatDuration(track.durationSeconds)}</bdi>
               {track.audioUrl && (
                 <TrackPlayButton
                   track={{
@@ -133,7 +132,7 @@ async function TrackList({ tracks, artists, releases, locale }: {
                     artist: credits.map(({ name }) => name).join(", "),
                     title: track.title,
                     audioUrl: track.audioUrl,
-                    cover: releases.find(({ id }) => id === track.releaseId)?.cover,
+                    cover: track.cover ?? releases.find(({ id }) => id === track.releaseId)?.cover,
                     waveformUrl: track.waveformUrl,
                   }}
                   playLabel={t("play", { track: track.title })}
@@ -188,6 +187,7 @@ export async function ReleasePage({ release, artists, tracks, locale }: {
 }) {
   const [t, g] = await Promise.all([getTranslations({ locale, namespace: "Catalog" }), getTranslations({ locale, namespace: "ArtistCarousel" })]);
   const description = translate(release.description, locale);
+  const releaseArtists = artists.filter(({ id }) => release.artistIds.includes(id));
   return (
     <main id="main-content" tabIndex={-1} className={contentWidth}>
       <Link href={sitePath(locale, "releases")} className="text-primary underline-offset-4 hover:underline">{t("releases")}</Link>
@@ -195,7 +195,10 @@ export async function ReleasePage({ release, artists, tracks, locale }: {
         <CatalogImage src={release.cover} sizes="(max-width: 640px) 160px, 224px" className="w-40 sm:w-56" />
         <div className="grid min-w-0 gap-3">
           <Heading as="h1" variant="display" dir="auto" className="break-words">{release.title}</Heading>
-          <ArtistCredits artists={artists.filter(({ id }) => release.artistIds.includes(id))} locale={locale} />
+          <dl className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <dt className="text-sm text-muted-foreground">{t("releaseArtist", { count: releaseArtists.length })}</dt>
+            <dd><ArtistCredits artists={releaseArtists} locale={locale} /></dd>
+          </dl>
           <Text variant="muted">
             <time dateTime={release.releaseDate}>{formatDate(release.releaseDate, locale)}</time>
             {release.genres.map((genre) => ` · ${g(genre)}`)}
