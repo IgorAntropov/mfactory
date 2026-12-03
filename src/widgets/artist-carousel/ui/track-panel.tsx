@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { genres, type Artist, type Genre, type Track } from "@/entities/catalog";
+import { GenreBadge, genres, type Artist, type Genre, type Track } from "@/entities/catalog";
 import { bindHorizontalWheel } from "../model/use-artist-rail";
 import styles from "./artist-carousel.module.css";
 import { TrackCard } from "./track-card";
@@ -33,7 +33,7 @@ export function TrackPanel({ artist, open }: {
       </header>
       {groups.map(({ genre, tracks }) => (
         <section className={styles["track-group"]} key={genre} hidden={selected !== "all" && selected !== genre}>
-          <h4>{t(genre)}</h4>
+          <h4><GenreBadge genre={genre}>{t(genre)}</GenreBadge></h4>
           <div className={styles["track-rail"]} ref={bindHorizontalWheelOnMount}>
             {tracks.map((track) => <TrackCard key={track.id} artist={artist} track={track} open={open} />)}
           </div>

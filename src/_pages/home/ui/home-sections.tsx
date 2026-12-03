@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import type { CatalogContent, CatalogRelease } from "@/entities/catalog";
+import { GenreBadge, type CatalogContent, type CatalogRelease } from "@/entities/catalog";
 import type { LandingPreview } from "@/entities/catalog/index.server";
 import { TrackPlayButton } from "@/features/play-track";
 import type { Locale } from "@/shared/i18n/routing";
@@ -81,7 +81,11 @@ export async function HomeSections({ landing, catalog, featuredArtistId, locale,
         <Heading id="about-title" as="h2">{t("about")}</Heading>
         <div className="grid max-w-prose gap-4">
           <Text className="text-lg text-muted-foreground sm:text-xl">{landing.description}</Text>
-          {!!genres.length && <Text variant="muted">{genres.map((genre) => a(genre)).join(" · ")}</Text>}
+          {!!genres.length && (
+            <div className="flex flex-wrap gap-2">
+              {genres.map((genre) => <GenreBadge key={genre} genre={genre}>{a(genre)}</GenreBadge>)}
+            </div>
+          )}
         </div>
       </section>
 
@@ -129,7 +133,7 @@ export async function HomeSections({ landing, catalog, featuredArtistId, locale,
                       <Link href={sitePath(locale, "releases", release.slug)} className="break-words font-semibold hover:text-primary" dir="auto">{track.title}</Link>
                       <Text variant="muted" className="break-words"><bdi>{artist}</bdi></Text>
                     </div>
-                    <Text variant="muted">{a(track.genre)}</Text>
+                    <GenreBadge genre={track.genre}>{a(track.genre)}</GenreBadge>
                   </div>
                   <div className="grid grid-cols-[auto_2.75rem] items-center gap-2 sm:gap-3">
                     <bdi className="text-sm tabular-nums text-muted-foreground">{formatDuration(track.durationSeconds)}</bdi>

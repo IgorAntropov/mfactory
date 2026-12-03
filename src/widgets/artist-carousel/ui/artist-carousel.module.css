@@ -141,7 +141,7 @@
 }
 
 .track-group { padding-block-start: .8rem; margin-block-start: .9rem; border-block-start: 1px solid var(--line); }
-.track-group h4 { margin: 0 0 .45rem; color: var(--accent); font-size: .84rem; font-weight: 690; }
+.track-group h4 { margin: 0 0 .55rem; }
 .track-rail {
   grid-auto-columns: clamp(8.7rem, 15vw, 13rem);
   scroll-snap-type: x proximity;

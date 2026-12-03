@@ -7,10 +7,12 @@ test("links artist and release pages in the current locale", async ({ page }) =>
   await page.getByRole("link", { name: "Artist 3", exact: true }).click();
   await expect(page).toHaveURL(/\/ru\/artists\/3$/);
   await expect(page.getByRole("heading", { name: "Artist 3", exact: true })).toBeVisible();
+  await expect(page.getByText("House", { exact: true })).toHaveAttribute("data-genre", "house");
 
   await page.getByRole("link", { name: "Artist 3 · 2026", exact: true }).click();
   await expect(page).toHaveURL(/\/ru\/releases\/3-2026$/);
   await expect(page.getByText("Исполнитель", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tech House", { exact: true })).toHaveAttribute("data-genre", "techHouse");
   await expect(page.getByText("Track 3.2", { exact: true })).toBeVisible();
   expect(await page.locator("audio").getAttribute("src")).toBeNull();
   await page.getByRole("link", { name: "Artist 3", exact: true }).first().click();

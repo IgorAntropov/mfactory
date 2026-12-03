@@ -48,7 +48,7 @@ test("shows track artwork and credits and exposes the label social links", async
   const track = selection.getByRole("listitem").filter({ hasText: "Track 1.2" });
   await expect(track.locator("img")).toHaveAttribute("src", "/catalog-preview/covers/alternate.png");
   await expect(track.getByText("Artist 1", { exact: true })).toBeVisible();
-  await expect(track.getByText("House", { exact: true })).toBeVisible();
+  await expect(track.getByText("House", { exact: true })).toHaveAttribute("data-genre", "house");
   await expect(track.getByText("5:38", { exact: true })).toBeVisible();
   await expect(track.getByRole("button", { name: "Play “Track 1.2”" })).toBeVisible();
   expect(await page.locator("audio").getAttribute("src")).toBeNull();

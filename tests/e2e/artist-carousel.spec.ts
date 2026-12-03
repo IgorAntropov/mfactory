@@ -59,6 +59,7 @@ test("centers artists, filters tracks and restores dialog focus", async ({ page,
   const details = catalog.getByRole("button", { name: "Открыть трек «Track 3.1»" });
   await details.click();
   const dialog = page.getByRole("dialog", { name: "Track 3.1" });
+  await expect(dialog.getByText("House", { exact: true })).toHaveAttribute("data-genre", "house");
   await expect(dialog.getByText("5:38", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();

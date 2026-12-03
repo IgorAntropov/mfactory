@@ -2,10 +2,10 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import type { Artist, Track } from "@/entities/catalog";
+import { GenreBadge, type Artist, type Track } from "@/entities/catalog";
 import { cn } from "@/shared/lib/cn";
-import styles from "./artist-carousel.module.css";
 import { formatDuration } from "@/shared/lib/format-duration";
+import styles from "./artist-carousel.module.css";
 
 export type TrackSelection = { artist: Artist; track: Track; opener: HTMLButtonElement };
 
@@ -55,7 +55,7 @@ export function TrackDialog({ selection, onClose }: { selection: TrackSelection 
             <h2 id="selected-track-title" dir="auto">{selection.track.title}</h2>
             <div className={styles["dialog-author"]} dir="auto">{selection.artist.name}</div>
             <dl className={styles.facts}>
-              <div><dt>{t("genre")}</dt><dd>{t(selection.track.genre)}</dd></div>
+              <div><dt>{t("genre")}</dt><dd><GenreBadge genre={selection.track.genre}>{t(selection.track.genre)}</GenreBadge></dd></div>
               <div><dt>{t("duration")}</dt><dd><bdi>{formatDuration(selection.track.durationSeconds)}</bdi></dd></div>
               <div><dt>{t("year")}</dt><dd>{selection.track.releaseYear}</dd></div>
             </dl>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import type { CatalogArtist, CatalogRelease, CatalogTrack, LocalizedText, PlatformLink } from "@/entities/catalog";
+import { GenreBadge, type CatalogArtist, type CatalogRelease, type CatalogTrack, type LocalizedText, type PlatformLink } from "@/entities/catalog";
 import { getCatalog } from "@/entities/catalog/index.server";
 import { TrackPlayButton } from "@/features/play-track";
 import type { Locale } from "@/shared/i18n/routing";
@@ -159,7 +159,11 @@ export async function ArtistPage({ artist, artists, releases, tracks, locale }: 
         <CatalogImage src={artist.portrait} sizes="(max-width: 640px) 160px, 224px" className="w-40 sm:w-56" />
         <div className="grid min-w-0 gap-3">
           <Heading as="h1" variant="display" dir="auto" className="break-words">{artist.name}</Heading>
-          <Text variant="muted">{artist.genres.map((genre) => g(genre)).join(" · ")}</Text>
+          {!!artist.genres.length && (
+            <div className="flex flex-wrap gap-2">
+              {artist.genres.map((genre) => <GenreBadge key={genre} genre={genre}>{g(genre)}</GenreBadge>)}
+            </div>
+          )}
           {bio && <Text className="max-w-prose">{bio}</Text>}
           <PlatformLinks links={artist.platforms} title={g("platforms")} />
         </div>
@@ -199,10 +203,10 @@ export async function ReleasePage({ release, artists, tracks, locale }: {
             <dt className="text-sm text-muted-foreground">{t("releaseArtist", { count: releaseArtists.length })}</dt>
             <dd><ArtistCredits artists={releaseArtists} locale={locale} /></dd>
           </dl>
-          <Text variant="muted">
-            <time dateTime={release.releaseDate}>{formatDate(release.releaseDate, locale)}</time>
-            {release.genres.map((genre) => ` · ${g(genre)}`)}
-          </Text>
+          <div className="flex flex-wrap items-center gap-2">
+            <time dateTime={release.releaseDate} className="text-sm text-muted-foreground">{formatDate(release.releaseDate, locale)}</time>
+            {release.genres.map((genre) => <GenreBadge key={genre} genre={genre}>{g(genre)}</GenreBadge>)}
+          </div>
           {description && <Text className="max-w-prose">{description}</Text>}
           <PlatformLinks links={release.platforms} title={g("platforms")} />
         </div>
