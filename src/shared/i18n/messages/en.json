@@ -2,5 +2,36 @@
   "Home": {
     "title": "Music label",
     "description": "Independent electronic music label based in Dubai."
+  },
+  "ArtistCarousel": {
+    "artists": "Artists",
+    "demo": "Demo catalog",
+    "artistNavigation": "Artist navigation",
+    "artistRail": "Artist carousel",
+    "previous": "Previous artist",
+    "next": "Next artist",
+    "tracks": "Tracks",
+    "genre": "Genre",
+    "all": "All",
+    "house": "House",
+    "techHouse": "Tech House",
+    "openTrack": "Open track “{track}”",
+    "play": "Play “{track}”",
+    "pause": "Pause “{track}”",
+    "closeDetails": "Close track details",
+    "cover": "Artwork for “{track}”",
+    "duration": "Duration",
+    "year": "Release year",
+    "platforms": "Music platforms",
+    "player": "Audio player",
+    "closePlayer": "Close player",
+    "playback": {
+      "idle": "Demo audio",
+      "loading": "Loading demo audio…",
+      "playing": "Demo audio",
+      "paused": "Demo audio paused",
+      "ended": "Demo audio ended",
+      "error": "Demo audio unavailable"
+    }
   }
 }

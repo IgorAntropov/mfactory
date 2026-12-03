@@ -1,0 +1,103 @@
+import { expect, test } from "@playwright/test";
+
+test("serves byte ranges for preview audio and keeps catalog files private", async ({ request }) => {
+  const audio = "/catalog-preview/sample.wav";
+  const partial = await request.get(audio, { headers: { Range: "bytes=0-43" } });
+  expect(partial.status()).toBe(206);
+  expect(partial.headers()["content-range"]).toMatch(/^bytes 0-43\/\d+$/);
+  expect((await partial.body()).length).toBe(44);
+  const invalid = await request.get(audio, { headers: { Range: "bytes=9999999-" } });
+  expect(invalid.status()).toBe(416);
+  expect((await request.get("/catalog-preview/catalog.json")).status()).toBe(404);
+});
+
+test("centers artists, filters tracks and restores dialog focus", async ({ page, isMobile }) => {
+  await page.goto("/ru");
+  const section = page.getByRole("region", { name: "Артисты" });
+  const featured = section.getByRole("button", { name: "Artist 3", exact: true });
+  await expect(featured).toHaveAttribute("aria-current", "true");
+  await featured.click();
+
+  const catalog = section.getByRole("region", { name: "Треки" });
+  await expect(catalog.getByRole("heading", { name: "House", exact: true })).toBeVisible();
+  const house = catalog.getByRole("button", { name: "House", exact: true });
+  await house.click();
+  await expect(house).toHaveAttribute("aria-pressed", "true");
+  await expect(catalog.getByRole("heading", { name: "Tech House", exact: true })).toBeHidden();
+
+  const details = catalog.getByRole("button", { name: "Открыть трек «Track 3.1»" });
+  await details.click();
+  const dialog = page.getByRole("dialog", { name: "Track 3.1" });
+  await expect(dialog.getByText("5:38", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(details).toBeFocused();
+
+  await section.getByRole("button", { name: "Следующий артист" }).click();
+  const next = section.getByRole("button", { name: "Artist 4", exact: true });
+  await expect(next).toHaveAttribute("aria-expanded", "true");
+  await expect(catalog.getByText("Artist 4", { exact: true })).toBeVisible();
+  if (!isMobile) {
+    await section.getByRole("group", { name: "Лента артистов" }).hover();
+    await page.mouse.wheel(0, 120);
+    await expect(section.getByRole("button", { name: "Artist 5", exact: true })).toHaveAttribute("aria-current", "true");
+    await expect(catalog.getByText("Artist 5", { exact: true })).toBeVisible();
+  }
+});
+
+test("loads one audio source only after the dedicated Play button", async ({ page }) => {
+  const mediaRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() === "media" || new URL(request.url()).pathname.endsWith("/sample.wav")) {
+      mediaRequests.push(request.url());
+    }
+  });
+
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Artist 3", exact: true }).click();
+  await page.getByRole("button", { name: "Open track “Track 3.1”" }).click();
+  await page.getByRole("button", { name: "Close track details" }).click();
+  await expect(page.locator("audio")).not.toHaveAttribute("src");
+  expect(mediaRequests).toEqual([]);
+
+  const play = page.getByRole("button", { name: "Play “Track 3.1”" });
+  const bounds = await play.boundingBox();
+  expect(bounds?.width).toBeGreaterThanOrEqual(44);
+  expect(bounds?.height).toBeGreaterThanOrEqual(44);
+  await play.click();
+
+  const player = page.getByRole("region", { name: "Audio player" });
+  await expect(player.getByText("Track 3.1", { exact: true })).toBeVisible();
+  await expect.poll(() => page.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
+  expect([...new Set(mediaRequests.map((url) => new URL(url).pathname))]).toEqual(["/catalog-preview/sample.wav"]);
+
+  await player.getByRole("button", { name: "Pause “Track 3.1”" }).click();
+  await expect.poll(() => page.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(true);
+  await player.getByRole("button", { name: "Play “Track 3.1”" }).click();
+  await expect.poll(() => page.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(false);
+  await page.getByRole("button", { name: "Play “Track 3.2”" }).click();
+  await expect(player.getByText("Track 3.2", { exact: true })).toBeVisible();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await player.getByRole("button", { name: "Close player" }).click();
+  await expect(player).toBeHidden();
+  await expect(page.locator("audio")).not.toHaveAttribute("src");
+});
+
+test("moves forward with the left arrow in Arabic without page overflow", async ({ page }) => {
+  await page.goto("/ar");
+  const section = page.getByRole("region", { name: "الفنانون" });
+  const current = section.getByRole("button", { name: "Artist 3", exact: true });
+  await current.focus();
+  await page.keyboard.press("ArrowLeft");
+  const next = section.getByRole("button", { name: "Artist 4", exact: true });
+  await expect(next).toBeFocused();
+  await expect(next).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => next.evaluate((button) => {
+    const parent = button.parentElement!.getBoundingClientRect();
+    const card = button.getBoundingClientRect();
+    return Math.abs(card.x + card.width / 2 - parent.x - parent.width / 2);
+  })).toBeLessThan(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => innerWidth),
+  );
+});

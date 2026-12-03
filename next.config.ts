@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin("./src/shared/i18n/request.ts");
 
 const config = {
   agentRules: false,
+  outputFileTracingExcludes: { "/*": ["./docs/**/*", "./.local/**/*"] },
   experimental: {
     agentUpgrade: false,
   },
