@@ -11,9 +11,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint --fix --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/unit/*.test.mjs",
-    "test:e2e": "pnpm build && playwright test"
+    "test:e2e": "pnpm build && playwright test",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "pnpm lint:fix"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -35,6 +40,8 @@
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "16.5.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.0"
   }

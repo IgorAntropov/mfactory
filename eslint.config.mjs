@@ -32,11 +32,16 @@ export default defineConfig([
   {
     files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
     plugins: { project: { rules: { "no-source-comments": noSourceComments } } },
-    rules: { "project/no-source-comments": "error" },
+    rules: {
+      "no-var": "error",
+      "prefer-const": "error",
+      "project/no-source-comments": "error",
+    },
   },
   {
     files: ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}"],
     rules: {
+      "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }],
       "import/no-restricted-paths": ["error", { basePath: import.meta.dirname, zones: restrictedLayers }],
       "no-restricted-imports": ["error", {
         patterns: [{
