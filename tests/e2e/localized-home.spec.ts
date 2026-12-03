@@ -21,6 +21,7 @@ for (const { locale, direction, title } of pages) {
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("html")).toHaveAttribute("dir", direction);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.png");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     const html = await response!.text();
     expect(html).toContain(title);

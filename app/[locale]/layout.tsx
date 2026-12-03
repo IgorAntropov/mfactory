@@ -4,7 +4,10 @@ import { RootLayout } from "@/_app";
 import { routing } from "@/shared/i18n/routing";
 
 export const dynamicParams = false;
-export const metadata = { robots: { index: false, follow: false } };
+export const metadata = {
+  robots: { index: false, follow: false },
+  icons: { icon: { url: "/favicon.png", type: "image/png", sizes: "64x64" } },
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
