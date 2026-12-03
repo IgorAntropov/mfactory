@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="AnT logo">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="42%" r="65%"><stop stop-color="#10101d"/><stop offset=".74" stop-color="#10101e"/><stop offset="1" stop-color="#28205b"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a77aff"/><stop offset=".42" stop-color="#4933a0"/><stop offset="1" stop-color="#17142e"/></linearGradient>
+    <linearGradient id="mark" x1="26" y1="49" x2="102" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".3" stop-color="#e4d7ff"/><stop offset=".65" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6840e8"/></linearGradient>
+    <linearGradient id="t" x1="70" y1="48" x2="87" y2="81" gradientUnits="userSpaceOnUse"><stop stop-color="#b28aff"/><stop offset=".5" stop-color="#8050f3"/><stop offset="1" stop-color="#4930bd"/></linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="63" fill="url(#bg)" stroke="url(#rim)" stroke-width="1"/>
+  <path d="M65 56 L69 49 Q72 45 77 45 H104 L101 51 Q98 56 93 56 H90 L79 78 Q77 82 73 82 H66 L80 56Z" fill="url(#t)"/>
+  <path d="M25 82 L45 47 Q49 40 55 43 Q58 44 61 49 L79 78 Q81 82 74 82 H67 Q63 82 60 77 L51 61 Q50 59 48 62 L39 78 Q37 82 32 82Z" fill="url(#mark)"/>
+</svg>

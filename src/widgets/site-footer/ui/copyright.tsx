@@ -18,5 +18,5 @@ function getYear() {
 export function Copyright({ name, firstYear, serverYear }: { name: string; firstYear: number; serverYear: number }) {
   const year = useSyncExternalStore(subscribe, getYear, () => serverYear);
   const years = year > firstYear ? `${firstYear}–${year}` : String(firstYear);
-  return <p className="text-sm text-muted-foreground" dir="ltr">© {name} {years}</p>;
+  return <p className="justify-self-start text-sm text-muted-foreground" dir="ltr">© {name} {years}</p>;
 }
