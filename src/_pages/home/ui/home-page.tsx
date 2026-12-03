@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Heading } from "@/shared/ui/typography";
+import { Heading } from "@/shared/ui";
 
 export async function HomePage() {
   const t = await getTranslations("Home");
