@@ -1,0 +1,21 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const origin = "http://127.0.0.1:3100";
+
+export default defineConfig({
+  testDir: "./tests/e2e",
+  forbidOnly: Boolean(process.env.CI),
+  use: {
+    baseURL: origin,
+    trace: "retain-on-failure",
+  },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "mobile", use: { ...devices["iPhone 13"] } },
+  ],
+  webServer: {
+    command: "pnpm start --hostname 127.0.0.1 --port 3100",
+    url: origin,
+    timeout: 60_000,
+  },
+});

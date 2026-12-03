@@ -1,3 +1,7 @@
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+
 minimumReleaseAgeExclude:
   - '@next/env@16.5.0'
   - '@next/eslint-plugin-next@16.5.0'

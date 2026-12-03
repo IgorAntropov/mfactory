@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
-import { TooltipProvider } from "@/shared/ui/tooltip";
+import type { Locale } from "@/shared/i18n/routing";
+import { UiProviders } from "./ui-providers";
 import "./globals.css";
 
-export function RootLayout({ children }: { children: ReactNode }) {
+export function RootLayout({ children, locale }: { children: ReactNode; locale: Locale }) {
+  const direction = locale === "ar" ? "rtl" : "ltr";
+
   return (
-    <html lang="ru" className="dark">
+    <html lang={locale} dir={direction} className="dark">
       <body>
-        <TooltipProvider>{children}</TooltipProvider>
+        <UiProviders direction={direction}>{children}</UiProviders>
       </body>
     </html>
   );

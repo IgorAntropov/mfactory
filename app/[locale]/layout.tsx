@@ -1,0 +1,18 @@
+import { hasLocale } from "next-intl";
+import { notFound } from "next/navigation";
+import { RootLayout } from "@/_app";
+import { routing } from "@/shared/i18n/routing";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) notFound();
+
+  return <RootLayout locale={locale}>{children}</RootLayout>;
+}
