@@ -14,23 +14,39 @@ test("navigates the catalog in the current locale", async ({ page }) => {
   await expect(page).toHaveURL(/\/ru$/);
 });
 
-test("changes language in the footer and remembers or clears the preference", async ({ page }) => {
+test("automatically remembers a language selected in the footer and clears it from settings", async ({ page }) => {
   await page.goto("/en/artists/3?ref=footer#main-content");
   await page.getByRole("button", { name: "Language, English" }).click();
-  await page.getByRole("checkbox", { name: "Remember language on this device" }).check();
+  await expect(page.getByRole("contentinfo").getByRole("checkbox")).toHaveCount(0);
   await page.getByRole("button", { name: "Русский", exact: true }).click();
   await expect(page).toHaveURL(/\/ru\/artists\/3\?ref=footer#main-content$/);
   await page.goto("/");
   await expect(page).toHaveURL(/\/ru$/);
   await page.getByRole("button", { name: "Язык, Русский" }).click();
-  const remember = page.getByRole("checkbox", { name: "Запомнить язык на этом устройстве" });
-  await expect(remember).toBeChecked();
-  await remember.uncheck();
   await page.getByRole("button", { name: "العربية", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page).toHaveURL(/\/ar$/);
   await page.goto("/");
+  await expect(page).toHaveURL(/\/ar$/);
+  await page.goto("/ru/language-preference");
+  await page.getByRole("button", { name: "Сбросить сохранённый язык" }).click();
+  await page.goto("/");
   await expect(page).toHaveURL(/\/en$/);
+});
+
+test("keeps the language trigger and copyright at opposite footer edges", async ({ page }) => {
+  await page.goto("/en");
+  const footer = page.getByRole("contentinfo");
+  const edges = await footer.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const copyright = element.querySelector("p")!.getBoundingClientRect();
+    const toggle = element.querySelector("summary")!.getBoundingClientRect();
+    return [copyright.left - bounds.left, bounds.right - toggle.right];
+  });
+  for (const inset of edges) {
+    expect(inset).toBeGreaterThanOrEqual(12);
+    expect(inset).toBeLessThan(32);
+  }
 });
 
 test("traps no focus in the language picker and updates the copyright year", async ({ page }) => {

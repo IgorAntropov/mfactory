@@ -17,7 +17,9 @@ export function useFooterDock(visible: boolean) {
       const windowEnd = frame.getBoundingClientRect().bottom;
       const footerOverlap = windowEnd - footer.getBoundingClientRect().top;
       const available = Math.max(0, frame.clientHeight - panel.getBoundingClientRect().height);
-      frame.style.setProperty("--footer-offset", `${Math.min(available, Math.max(0, footerOverlap))}px`);
+      const offset = Math.min(available, Math.max(0, footerOverlap));
+      frame.style.setProperty("--footer-offset", `${offset}px`);
+      document.documentElement.style.setProperty("--player-obstruction", `${offset + panel.clientHeight}px`);
     };
 
     function schedule() {
@@ -41,6 +43,7 @@ export function useFooterDock(visible: boolean) {
       window.removeEventListener("resize", schedule);
       viewport?.removeEventListener("resize", schedule);
       viewport?.removeEventListener("scroll", schedule);
+      document.documentElement.style.removeProperty("--player-obstruction");
     };
   }, [visible]);
 

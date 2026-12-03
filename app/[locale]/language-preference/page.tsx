@@ -3,8 +3,9 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { label } from "@/entities/catalog/index.server";
 import { routing } from "@/shared/i18n/routing";
+import { sitePath } from "@/shared/routes/paths";
 import { createPageMetadata } from "@/shared/seo/metadata";
-import { Heading, Text } from "@/shared/ui";
+import { Button, Heading, Text } from "@/shared/ui";
 
 export default async function Page({ params }: PageProps<"/[locale]/language-preference">) {
   const { locale } = await params;
@@ -16,6 +17,11 @@ export default async function Page({ params }: PageProps<"/[locale]/language-pre
       <Heading as="h1" variant="display">{t("preference")}</Heading>
       <Text className="max-w-prose">{t("preferenceStorage")}</Text>
       <Text className="max-w-prose">{t("preferenceReset")}</Text>
+      <form method="post" action="/locale-preference">
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="returnTo" value={sitePath(locale, "language-preference")} />
+        <Button type="submit" variant="outline" className="min-h-11">{t("clearLanguage")}</Button>
+      </form>
     </main>
   );
 }

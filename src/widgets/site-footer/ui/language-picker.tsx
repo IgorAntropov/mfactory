@@ -8,11 +8,10 @@ import type { Locale } from "@/shared/i18n/routing";
 
 const languageNames = { en: "English", ru: "Русский", ar: "العربية" } satisfies Record<Locale, string>;
 
-export function LanguagePicker({ locale, locales, label, rememberLabel, preferenceHref, preferenceLabel }: {
+export function LanguagePicker({ locale, locales, label, preferenceHref, preferenceLabel }: {
   locale: Locale;
   locales: readonly Locale[];
   label: string;
-  rememberLabel: string;
   preferenceHref: string;
   preferenceLabel: string;
 }) {
@@ -20,10 +19,7 @@ export function LanguagePicker({ locale, locales, label, rememberLabel, preferen
   const menu = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
   const destination = useRef<HTMLInputElement>(null);
-  const requested = useRef(false);
-  const edited = useRef(false);
   const [open, setOpen] = useState(false);
-  const [remember, setRemember] = useState(false);
 
   useEffect(() => {
     function closeOutside(event: PointerEvent) {
@@ -36,24 +32,11 @@ export function LanguagePicker({ locale, locales, label, rememberLabel, preferen
     return () => document.removeEventListener("pointerdown", closeOutside);
   }, []);
 
-  function loadPreference() {
-    setOpen(menu.current?.open ?? false);
-    if (!menu.current?.open || requested.current) return;
-    requested.current = true;
-    void fetch("/locale-preference", { cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) return;
-        const preference = await response.json() as { locale: Locale | null };
-        if (!edited.current) setRemember(preference.locale !== null);
-      })
-      .catch(() => { requested.current = false; });
-  }
-
   return (
     <details
       className="group relative ms-auto"
       ref={menu}
-      onToggle={loadPreference}
+      onToggle={() => setOpen(menu.current?.open ?? false)}
       onKeyDown={(event) => {
         if (event.key === "Escape" && menu.current?.open) {
           event.preventDefault();
@@ -84,6 +67,7 @@ export function LanguagePicker({ locale, locales, label, rememberLabel, preferen
         }}
       >
         <input ref={destination} type="hidden" name="returnTo" value={pathname} />
+        <input type="hidden" name="remember" value="on" />
         {locales.map((option) => (
           <button
             key={option}
@@ -93,22 +77,12 @@ export function LanguagePicker({ locale, locales, label, rememberLabel, preferen
             lang={option}
             dir={option === "ar" ? "rtl" : "ltr"}
             aria-current={option === locale ? "true" : undefined}
-            className="min-h-11 rounded-md px-2 text-start hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-[current]:bg-accent aria-[current]:font-semibold aria-[current]:text-accent-foreground"
+            className="min-h-11 cursor-pointer rounded-md px-2 text-start hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-[current]:bg-accent aria-[current]:font-semibold aria-[current]:text-accent-foreground"
           >
             {languageNames[option]}
           </button>
         ))}
-        <label className="mt-1 flex min-h-11 items-center gap-2 border-t px-2 pt-1 text-xs">
-          <input
-            type="checkbox"
-            name="remember"
-            checked={remember}
-            className="size-4 shrink-0 accent-primary"
-            onChange={(event) => { edited.current = true; setRemember(event.currentTarget.checked); }}
-          />
-          {rememberLabel}
-        </label>
-        <Link href={preferenceHref} className="flex min-h-11 items-center rounded-md px-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+        <Link href={preferenceHref} className="mt-1 flex min-h-11 items-center rounded-b-md border-t px-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
           {preferenceLabel}
         </Link>
       </form>

@@ -55,6 +55,11 @@
   --border: #343840;
   --input: #646a77;
   --ring: var(--primary);
+  --player-clearance: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 48rem) {
+  :root { --player-clearance: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -75,5 +80,13 @@
 
   body {
     @apply bg-background font-sans text-foreground;
+  }
+
+  [data-site-content] {
+    padding-block-end: var(--player-clearance);
+  }
+
+  html:has([data-site-player]) {
+    scroll-padding-block-end: max(var(--player-clearance), var(--player-obstruction, 0px));
   }
 }

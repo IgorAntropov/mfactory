@@ -16,6 +16,7 @@ test("covers the viewport without resizing the footer and docks above it", async
 
   const player = page.getByRole("region", { name: "Audio player" });
   await expect(player).toBeVisible();
+  expect(await player.getByRole("button", { name: "Close player" }).evaluate((element) => getComputedStyle(element).cursor)).toBe("pointer");
   expect(await footerPosition()).toBe(initialPosition);
 
   await page.evaluate(() => scrollTo(0, 0));
@@ -50,6 +51,13 @@ test("shows track artwork and seeks through the waveform and keyboard", async ({
   await expect(wave).toBeEnabled();
   await expect(player.locator("[data-waveform='ready']")).toBeVisible();
   expect(peakRequests.map((url) => new URL(url).pathname)).toEqual(["/catalog-preview/sample.peaks.json"]);
+  if (!isMobile) {
+    const center = await wave.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.left + bounds.width / 2 - innerWidth / 2;
+    });
+    expect(Math.abs(center)).toBeLessThan(10);
+  }
 
   await player.getByRole("button", { name: "Pause “Track 3.1”" }).click();
   const bounds = await wave.boundingBox();

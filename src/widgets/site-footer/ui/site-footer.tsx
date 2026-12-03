@@ -9,13 +9,12 @@ export async function SiteFooter({ locale, name, firstYear }: { locale: Locale; 
 
   return (
     <footer className="mt-auto border-t" data-site-footer>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Copyright name={name} firstYear={firstYear} serverYear={new Date().getUTCFullYear()} />
         <LanguagePicker
           locale={locale}
           locales={routing.locales}
           label={t(`languagePicker.${locale}`)}
-          rememberLabel={t("rememberLanguage")}
           preferenceHref={sitePath(locale, "language-preference")}
           preferenceLabel={t("preference")}
         />

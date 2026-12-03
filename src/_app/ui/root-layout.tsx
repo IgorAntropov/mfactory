@@ -30,7 +30,7 @@ export async function RootLayout({ children, locale }: { children: ReactNode; lo
             { href: sitePath(locale, "artists"), label: Catalog.artists },
             { href: sitePath(locale, "releases"), label: Catalog.releases },
           ]} />
-          {children}
+          <div className="min-w-0 flex-1" data-site-content>{children}</div>
           <SiteFooter locale={locale} name={label.name} firstYear={label.copyrightFrom} />
           <NextIntlClientProvider locale={locale} messages={{ ArtistCarousel, AudioPlayer: messages }}>
             <AudioPlayer preview={isCatalogPreviewEnabled()} />

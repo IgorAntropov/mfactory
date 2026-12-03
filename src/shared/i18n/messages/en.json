@@ -58,14 +58,14 @@
     "home": "Home",
     "navigation": "Main navigation",
     "skip": "Skip to content",
-    "rememberLanguage": "Remember language on this device",
     "preference": "Language preference and cookies",
     "languagePicker": {
       "en": "Language, English",
       "ru": "Language, Русский",
       "ar": "Language, العربية"
     },
-    "preferenceStorage": "If you choose to remember a language, a cookie stores that choice on this device for 180 days. We use it to pick the language when you open the site from its root address.",
-    "preferenceReset": "To clear the preference, uncheck the option in the footer and select a language. Direct links open in the language specified in their address."
+    "preferenceStorage": "When you select a language in the footer, a cookie stores that choice on this device for 180 days. The site uses it when you enter from the root address.",
+    "preferenceReset": "You can clear the saved language here. Direct links continue to open in the language specified in their address.",
+    "clearLanguage": "Clear saved language"
   }
 }

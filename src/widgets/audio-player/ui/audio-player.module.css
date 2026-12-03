@@ -75,6 +75,7 @@
   align-items: center;
   gap: .5rem;
   min-inline-size: 0;
+  inline-size: 100%;
 }
 
 .time {
@@ -87,6 +88,7 @@
 .time:last-child { text-align: end; }
 
 .waveform {
+  container-type: inline-size;
   position: relative;
   display: grid;
   align-items: center;
@@ -101,7 +103,7 @@
   display: grid;
   grid-template-columns: repeat(var(--column-count), minmax(0, 1fr));
   align-items: center;
-  gap: 1px;
+  gap: min(1px, calc(40cqi / var(--column-count)));
   pointer-events: none;
 }
 
@@ -143,14 +145,16 @@
 
 @media (min-width: 48rem) {
   .content {
-    grid-template-columns: minmax(11rem, 24%) minmax(0, 1fr) auto;
+    --side-slot: clamp(9rem, 13vw, 17rem);
+    grid-template-columns: minmax(0, var(--side-slot)) minmax(0, 1fr) minmax(0, var(--side-slot));
     grid-template-areas: "identity timeline controls";
     gap: clamp(.85rem, 2vw, 1.8rem);
     padding-block: .65rem;
   }
 
   .cover { inline-size: 3.5rem; }
+  .controls { justify-self: end; }
   .timeline { gap: .75rem; }
-  .bars { gap: clamp(2px, .24vw, 4px); }
+  .bars { gap: min(clamp(2px, .24vw, 4px), calc(48cqi / var(--column-count))); }
   .bars span { block-size: calc(3px + 32px * var(--amplitude)); }
 }
