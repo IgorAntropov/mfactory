@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Locale } from "@/shared/i18n/routing";
+import { publicAssetPath, staticPages } from "@/shared/routes/paths";
 import type { Artist, Track } from "./model/catalog";
 
 type Localized = Partial<Record<Locale, string>>;
@@ -21,6 +22,10 @@ export const isCatalogPreviewEnabled = () => process.env.MFACTORY_CATALOG_PREVIE
 
 async function readCatalogFile(file: string) {
   try {
+    if (staticPages) {
+      return await readFile(join(process.cwd(), "public/demo", file));
+    }
+
     if (process.env.MFACTORY_CATALOG_FIXTURE === "1") {
       return await readFile(join(process.cwd(), ".local/catalog-fixture", file));
     }
@@ -69,7 +74,7 @@ export async function getPreviewLanding(locale: Locale): Promise<LandingPreview 
 
 function previewUrl(file: string) {
   if (!previewAssets.test(file)) throw new Error(`Invalid preview asset: ${file}`);
-  return `/catalog-preview/${file}`;
+  return staticPages ? publicAssetPath(`/demo/${file}`) : `/catalog-preview/${file}`;
 }
 
 export async function getPreviewAsset(file: string) {

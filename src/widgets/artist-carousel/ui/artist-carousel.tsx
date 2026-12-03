@@ -3,14 +3,21 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import type { Artist } from "@/entities/catalog";
 import { cn } from "@/shared/lib/cn";
+import { publicAssetPath } from "@/shared/routes/paths";
 import { useArtistDrawerScroll } from "../model/use-artist-drawer-scroll";
 import { useArtistRail } from "../model/use-artist-rail";
 import styles from "./artist-carousel.module.css";
 import { TrackDialog, type TrackSelection } from "./track-dialog";
 import { TrackPanel } from "./track-panel";
+
+const playerArtwork = {
+  "--player-deck": `url("${publicAssetPath("/assets/player/deck.png")}")`,
+  "--player-vinyl": `url("${publicAssetPath("/assets/player/vinyl-blank.png")}")`,
+  "--player-tonearm": `url("${publicAssetPath("/assets/player/tonearm.png")}")`,
+} as CSSProperties;
 
 export function ArtistCarousel({ artists, featuredIndex, direction }: {
   artists: readonly Artist[];
@@ -26,7 +33,7 @@ export function ArtistCarousel({ artists, featuredIndex, direction }: {
   if (!artist) return null;
 
   return (
-    <section className={styles.section} aria-labelledby="artist-carousel-title">
+    <section className={styles.section} aria-labelledby="artist-carousel-title" style={playerArtwork}>
       <div className={cn(styles["section-head"], styles.wrap)}>
         <h2 id="artist-carousel-title" className={styles["section-title"]}>{t("artists")}<span aria-hidden="true">.</span></h2>
         <p className={styles.prototype}>{t("demo")}</p>

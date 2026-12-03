@@ -1,0 +1,32 @@
+{
+  "en": {
+    "headline": "M Factory Records",
+    "intro": "House and tech house for the hours when the dance floor finds its rhythm.",
+    "description": "An independent electronic label drawn to deep grooves, warm bass and the character of small club rooms. The catalog brings together club-ready releases and the producers behind them.",
+    "contacts": {
+      "collaboration": "For joint releases, remixes and creative projects with the label.",
+      "booking": "For artist bookings, club events and festival lineups.",
+      "demos": "For unreleased music. Tell us a little about the project and share a private listening link."
+    }
+  },
+  "ru": {
+    "headline": "M Factory Records",
+    "intro": "Хаус и тек-хаус для тех часов, когда танцпол находит свой ритм.",
+    "description": "Независимый электронный лейбл с любовью к глубокому груву, тёплому басу и атмосфере камерных клубов. В каталоге собраны записи для танцпола и музыка продюсеров, которые их создают.",
+    "contacts": {
+      "collaboration": "Совместные релизы, ремиксы и творческие проекты с лейблом.",
+      "booking": "Букинг артистов, клубные события и фестивальные программы.",
+      "demos": "Для неизданной музыки. Расскажите немного о проекте и приложите закрытую ссылку на прослушивание."
+    }
+  },
+  "ar": {
+    "headline": "M Factory Records",
+    "intro": "موسيقى هاوس وتِك هاوس للحظات التي تجد فيها حلبة الرقص إيقاعها.",
+    "description": "شركة تسجيلات إلكترونية مستقلة تهتم بالإيقاعات العميقة وصوت الجهير الدافئ وأجواء النوادي الصغيرة. يجمع الكتالوج إصدارات مخصصة لحلبات الرقص وأعمال المنتجين الذين يقفون وراءها.",
+    "contacts": {
+      "collaboration": "للإصدارات المشتركة وإعادة المزج والمشاريع الإبداعية مع شركة التسجيلات.",
+      "booking": "لحجوزات الفنانين وفعاليات النوادي وبرامج المهرجانات.",
+      "demos": "للموسيقى غير المنشورة. عرّفنا بالمشروع وأرفق رابطًا خاصًا للاستماع."
+    }
+  }
+}

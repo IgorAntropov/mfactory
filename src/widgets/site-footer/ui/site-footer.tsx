@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { routing, type Locale } from "@/shared/i18n/routing";
-import { sitePath } from "@/shared/routes/paths";
+import { sitePath, staticPages } from "@/shared/routes/paths";
 import { Copyright } from "./copyright";
 import { LanguagePicker } from "./language-picker";
 
@@ -16,7 +16,7 @@ export async function SiteFooter({ locale, name, firstYear }: { locale: Locale; 
           locales={routing.locales}
           label={t(`languagePicker.${locale}`)}
           preferenceHref={sitePath(locale, "language-preference")}
-          preferenceLabel={t("preference")}
+          preferenceLabel={t(staticPages ? "preferenceStatic" : "preference")}
         />
       </div>
     </footer>

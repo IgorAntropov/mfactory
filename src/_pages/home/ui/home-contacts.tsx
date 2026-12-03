@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import type { Label } from "@/entities/catalog";
 import type { LandingPreview } from "@/entities/catalog/index.server";
 import type { Locale } from "@/shared/i18n/routing";
+import { publicAssetPath } from "@/shared/routes/paths";
 import { Heading } from "@/shared/ui";
 
 const contactKinds = ["collaboration", "booking", "demos"] as const;
@@ -33,7 +34,7 @@ export async function HomeContacts({ locale, label, notes }: {
                 aria-label={name}
                 className="grid min-h-11 min-w-11 justify-items-center gap-2 rounded-md px-1.5 py-2 text-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                <Image src={`/assets/social/${platform}.svg`} alt="" width={24} height={24} className="size-6 object-contain" unoptimized />
+                <Image src={publicAssetPath(`/assets/social/${platform}.svg`)} alt="" width={24} height={24} className="size-6 object-contain" unoptimized />
                 <bdi className="[overflow-wrap:anywhere]">{caption}</bdi>
               </a>
             ))}

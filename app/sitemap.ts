@@ -5,6 +5,8 @@ import type { SiteSection } from "@/shared/routes/paths";
 import { alternateLanguages, pageUrl } from "@/shared/seo/metadata";
 import { getSeoSettings } from "@/shared/seo/settings";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const { indexable, origin } = getSeoSettings();
   if (!indexable || !origin) return [];

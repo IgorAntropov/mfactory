@@ -2,11 +2,12 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { RootLayout } from "@/_app";
 import { routing } from "@/shared/i18n/routing";
+import { publicAssetPath } from "@/shared/routes/paths";
 
 export const dynamicParams = false;
 export const metadata = {
   robots: { index: false, follow: false },
-  icons: { icon: { url: "/favicon.png", type: "image/png", sizes: "64x64" } },
+  icons: { icon: { url: publicAssetPath("/favicon.png"), type: "image/png", sizes: "64x64" } },
 };
 
 export function generateStaticParams() {

@@ -159,16 +159,16 @@
   padding-inline-end: .8rem;
 }
 .track { inline-size: 100%; min-inline-size: 0; align-self: start; scroll-snap-align: start; }
-.deck { position: relative; aspect-ratio: 1448 / 1086; background: url("/assets/player/deck.png") center / contain no-repeat; }
+.deck { position: relative; aspect-ratio: 1448 / 1086; background: var(--player-deck) center / contain no-repeat; }
 .track-details { position: absolute; inset: 0; overflow: clip; padding: 0; border: 0; border-radius: .45rem; background: transparent; outline-offset: 1px; }
 .record { position: absolute; left: 38.9%; top: 49.2%; inline-size: 63.5%; aspect-ratio: 1; transform: translate(-49.4%, -50.1%); }
-.rotor { position: absolute; inset: 0; transform-origin: 49.4% 50.1%; background: url("/assets/player/vinyl-blank.png") center / contain no-repeat; animation: spin 4s linear infinite paused; }
+.rotor { position: absolute; inset: 0; transform-origin: 49.4% 50.1%; background: var(--player-vinyl) center / contain no-repeat; animation: spin 4s linear infinite paused; }
 .deck[data-playing] .rotor { animation-play-state: running; }
 .deck:not([data-current]) .rotor { animation-name: none; }
 @keyframes spin { to { transform: rotate(1turn); } }
 .label { position: absolute; left: 49.4%; top: 50.1%; inline-size: 35.5%; aspect-ratio: 1; transform: translate(-50%, -50%); clip-path: circle(50%); }
 .arm-base { position: absolute; left: 81.4%; top: 26.2%; inline-size: 51%; aspect-ratio: 1; transform: translate(-75.4%, -24.7%); }
-.arm { display: block; inline-size: 100%; aspect-ratio: 1; background: url("/assets/player/tonearm.png") center / contain no-repeat; transform-origin: 75.4% 24.7%; transform: rotate(-43deg); transition: transform .24s; }
+.arm { display: block; inline-size: 100%; aspect-ratio: 1; background: var(--player-tonearm) center / contain no-repeat; transform-origin: 75.4% 24.7%; transform: rotate(-43deg); transition: transform .24s; }
 .deck[data-playing] .arm { transform: rotate(-9deg); }
 .track-details:hover .label { filter: brightness(1.3); }
 .track:has(.track-details:hover) .track-name { color: var(--accent); }

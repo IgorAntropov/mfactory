@@ -1,0 +1,397 @@
+{
+  "featuredIndex": 2,
+  "artists": [
+    {
+      "id": "rhea-pulse",
+      "name": "Rhea Pulse",
+      "portrait": "portraits/1.webp",
+      "tracks": [
+        {
+          "id": "rhea-pulse-1",
+          "title": "Soft Circuit",
+          "genre": "house",
+          "durationSeconds": 338,
+          "releaseYear": 2026,
+          "cover": "covers/5.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "rhea-pulse-2",
+          "title": "Low Tide",
+          "genre": "house",
+          "durationSeconds": 411,
+          "releaseYear": 2025,
+          "cover": "covers/6.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "rhea-pulse-3",
+          "title": "Parallel",
+          "genre": "techHouse",
+          "durationSeconds": 424,
+          "releaseYear": 2024,
+          "cover": "covers/1.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "rhea-pulse-4",
+          "title": "First Signal",
+          "genre": "techHouse",
+          "durationSeconds": 317,
+          "releaseYear": 2026,
+          "cover": "covers/2.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        }
+      ]
+    },
+    {
+      "id": "niko-vale",
+      "name": "Niko Vale",
+      "portrait": "portraits/2.webp",
+      "tracks": [
+        {
+          "id": "niko-vale-1",
+          "title": "Pressure Line",
+          "genre": "house",
+          "durationSeconds": 338,
+          "releaseYear": 2026,
+          "cover": "covers/6.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "niko-vale-2",
+          "title": "Static Field",
+          "genre": "house",
+          "durationSeconds": 411,
+          "releaseYear": 2025,
+          "cover": "covers/1.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "niko-vale-3",
+          "title": "Current",
+          "genre": "house",
+          "durationSeconds": 424,
+          "releaseYear": 2024,
+          "cover": "covers/2.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "niko-vale-4",
+          "title": "No Floor",
+          "genre": "techHouse",
+          "durationSeconds": 317,
+          "releaseYear": 2026,
+          "cover": "covers/3.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "niko-vale-5",
+          "title": "Rebound",
+          "genre": "techHouse",
+          "durationSeconds": 390,
+          "releaseYear": 2025,
+          "cover": "covers/4.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        }
+      ]
+    },
+    {
+      "id": "tess-amari",
+      "name": "Tess Amari",
+      "portrait": "portraits/3.webp",
+      "tracks": [
+        {
+          "id": "tess-amari-1",
+          "title": "After Hours",
+          "genre": "house",
+          "durationSeconds": 338,
+          "releaseYear": 2026,
+          "cover": "covers/1.webp",
+          "audioUrl": "sample.mp3",
+          "description": {
+            "en": "Late-night house with a springy bass line, syncopated percussion and short vocal samples.",
+            "ru": "Поздний хаус с упругим басом, дробной перкуссией и короткими вокальными сэмплами.",
+            "ar": "مقطوعة هاوس للساعات المتأخرة، بخطّ جهير نابض وإيقاعات متقطعة وعينات صوتية قصيرة."
+          },
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-2",
+          "title": "Second Nature",
+          "genre": "house",
+          "durationSeconds": 411,
+          "releaseYear": 2025,
+          "cover": "covers/2.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-3",
+          "title": "Low Light",
+          "genre": "house",
+          "durationSeconds": 424,
+          "releaseYear": 2024,
+          "cover": "covers/3.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-4",
+          "title": "Out of Phase",
+          "genre": "house",
+          "durationSeconds": 317,
+          "releaseYear": 2026,
+          "cover": "covers/4.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-5",
+          "title": "Private Frequency",
+          "genre": "house",
+          "durationSeconds": 390,
+          "releaseYear": 2025,
+          "cover": "covers/5.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-6",
+          "title": "Under Glass",
+          "genre": "house",
+          "durationSeconds": 463,
+          "releaseYear": 2024,
+          "cover": "covers/6.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-7",
+          "title": "Night Transit",
+          "genre": "techHouse",
+          "durationSeconds": 356,
+          "releaseYear": 2026,
+          "cover": "covers/3.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-8",
+          "title": "Crossfade",
+          "genre": "techHouse",
+          "durationSeconds": 369,
+          "releaseYear": 2025,
+          "cover": "covers/4.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-9",
+          "title": "Slipstream",
+          "genre": "techHouse",
+          "durationSeconds": 442,
+          "releaseYear": 2024,
+          "cover": "covers/5.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-10",
+          "title": "Blind Spot",
+          "genre": "techHouse",
+          "durationSeconds": 335,
+          "releaseYear": 2026,
+          "cover": "covers/6.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-11",
+          "title": "Close Range",
+          "genre": "techHouse",
+          "durationSeconds": 408,
+          "releaseYear": 2025,
+          "cover": "covers/1.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "tess-amari-12",
+          "title": "Overtone",
+          "genre": "techHouse",
+          "durationSeconds": 421,
+          "releaseYear": 2024,
+          "cover": "covers/2.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        }
+      ],
+      "bio": {
+        "en": "A producer and DJ working across house and tech house, pairing crisp percussion with airy synths.",
+        "ru": "Продюсер и диджей на стыке хауса и тек-хауса. В её сетах плотная перкуссия встречается с воздушными синтезаторами.",
+        "ar": "منتجة موسيقية ومنسّقة أغنيات تمزج موسيقى الهاوس والتِك هاوس، وتجمع بين الإيقاعات الواضحة وأصوات السينث الخفيفة."
+      }
+    },
+    {
+      "id": "halo-meridian",
+      "name": "Halo Meridian",
+      "portrait": "portraits/4.webp",
+      "tracks": [
+        {
+          "id": "halo-meridian-1",
+          "title": "Outer Room",
+          "genre": "house",
+          "durationSeconds": 338,
+          "releaseYear": 2026,
+          "cover": "covers/2.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "halo-meridian-2",
+          "title": "Red Shift",
+          "genre": "house",
+          "durationSeconds": 411,
+          "releaseYear": 2025,
+          "cover": "covers/3.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "halo-meridian-3",
+          "title": "Moiré",
+          "genre": "techHouse",
+          "durationSeconds": 424,
+          "releaseYear": 2024,
+          "cover": "covers/4.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "halo-meridian-4",
+          "title": "First Landing",
+          "genre": "techHouse",
+          "durationSeconds": 317,
+          "releaseYear": 2026,
+          "cover": "covers/5.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        }
+      ]
+    },
+    {
+      "id": "milo-trace",
+      "name": "Milo Trace",
+      "portrait": "portraits/5.webp",
+      "tracks": [
+        {
+          "id": "milo-trace-1",
+          "title": "Grain",
+          "genre": "house",
+          "durationSeconds": 338,
+          "releaseYear": 2026,
+          "cover": "covers/3.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "milo-trace-2",
+          "title": "Blue Surface",
+          "genre": "house",
+          "durationSeconds": 411,
+          "releaseYear": 2025,
+          "cover": "covers/4.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "milo-trace-3",
+          "title": "Body Heat",
+          "genre": "house",
+          "durationSeconds": 424,
+          "releaseYear": 2024,
+          "cover": "covers/5.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "milo-trace-4",
+          "title": "Deep Dive",
+          "genre": "techHouse",
+          "durationSeconds": 317,
+          "releaseYear": 2026,
+          "cover": "covers/6.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "milo-trace-5",
+          "title": "No Return",
+          "genre": "techHouse",
+          "durationSeconds": 390,
+          "releaseYear": 2025,
+          "cover": "covers/1.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        }
+      ]
+    },
+    {
+      "id": "luca-venn",
+      "name": "Luca Venn",
+      "portrait": "portraits/6.webp",
+      "tracks": [
+        {
+          "id": "luca-venn-1",
+          "title": "Soft Motion",
+          "genre": "house",
+          "durationSeconds": 338,
+          "releaseYear": 2026,
+          "cover": "covers/4.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "luca-venn-2",
+          "title": "Air Pocket",
+          "genre": "house",
+          "durationSeconds": 411,
+          "releaseYear": 2025,
+          "cover": "covers/5.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "luca-venn-3",
+          "title": "Off Grid",
+          "genre": "techHouse",
+          "durationSeconds": 424,
+          "releaseYear": 2024,
+          "cover": "covers/6.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        },
+        {
+          "id": "luca-venn-4",
+          "title": "Backstep",
+          "genre": "techHouse",
+          "durationSeconds": 317,
+          "releaseYear": 2026,
+          "cover": "covers/1.webp",
+          "audioUrl": "sample.mp3",
+          "waveformUrl": "sample.peaks.json"
+        }
+      ]
+    }
+  ]
+}
