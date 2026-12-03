@@ -42,7 +42,7 @@ test("follows landing anchors with the user's motion preference", async ({ page 
   await expect(page.locator("#about")).toBeFocused();
 });
 
-test("shows track artwork and credits and links to the label's social profiles and city", async ({ page, context }) => {
+test("shows track artwork and credits and links to the label's social profiles and city", async ({ page, context, isMobile }) => {
   await page.goto("/en");
   const selection = page.getByRole("region", { name: "Track selection" });
   const track = selection.getByRole("listitem").filter({ hasText: "Track 1.2" });
@@ -57,7 +57,11 @@ test("shows track artwork and credits and links to the label's social profiles a
   const links = contacts.getByRole("navigation", { name: "Social media" });
   const heading = await contacts.getByRole("heading").boundingBox();
   const socials = await links.boundingBox();
-  expect(socials!.x).toBeCloseTo(heading!.x);
+  if (isMobile) {
+    expect(socials!.x + socials!.width / 2).toBeCloseTo(heading!.x + heading!.width / 2, 0);
+  } else {
+    expect(socials!.x).toBeCloseTo(heading!.x);
+  }
   expect(socials!.y).toBeGreaterThan(heading!.y);
   const [labelInstagram, makidInstagram, threads, telegram] = await links.getByRole("link").evaluateAll((anchors) => anchors.map((anchor) => {
     const { x, y } = anchor.getBoundingClientRect();

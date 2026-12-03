@@ -23,7 +23,7 @@ export async function HomeContacts({ locale, label, notes }: {
       <div className="grid min-w-0 gap-4">
         <Heading id="contacts-title" as="h2">{t("contacts")}</Heading>
         {!!contacts?.length && (
-          <nav aria-label={t("socialLinks")} className="grid w-fit max-w-full grid-cols-2 gap-x-5 gap-y-3">
+          <nav aria-label={t("socialLinks")} className="grid w-fit max-w-full grid-cols-2 justify-self-center gap-x-5 gap-y-3 md:justify-self-start">
             {contacts.map(({ platform, name, caption, url }) => (
               <a
                 key={url}
