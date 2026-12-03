@@ -42,7 +42,7 @@ test("follows landing anchors with the user's motion preference", async ({ page 
   await expect(page.locator("#about")).toBeFocused();
 });
 
-test("shows track artwork and credits and exposes the label social links", async ({ page }) => {
+test("shows track artwork and credits and links to the label's social profiles and city", async ({ page, context }) => {
   await page.goto("/en");
   const selection = page.getByRole("region", { name: "Track selection" });
   const track = selection.getByRole("listitem").filter({ hasText: "Track 1.2" });
@@ -53,9 +53,35 @@ test("shows track artwork and credits and exposes the label social links", async
   await expect(track.getByRole("button", { name: "Play “Track 1.2”" })).toBeVisible();
   expect(await page.locator("audio").getAttribute("src")).toBeNull();
 
-  const links = page.getByRole("navigation", { name: "Social media" });
-  await expect(links.getByRole("link", { name: "Instagram @mfactory.records" })).toHaveAttribute("href", "https://www.instagram.com/mfactory.records/");
-  await expect(links.getByRole("link", { name: "Instagram @makid_factory_music" })).toHaveAttribute("href", "https://www.instagram.com/makid_factory_music/");
-  await expect(links.getByRole("link", { name: "Threads @mfactory.records" })).toHaveAttribute("href", "https://www.threads.com/@mfactory.records");
-  await expect(links.getByRole("link", { name: "Telegram @MAKID_mfm" })).toHaveAttribute("href", "https://t.me/MAKID_mfm");
+  const contacts = page.getByRole("region", { name: "Contacts" });
+  const links = contacts.getByRole("navigation", { name: "Social media" });
+  const heading = await contacts.getByRole("heading").boundingBox();
+  const socials = await links.boundingBox();
+  expect(socials!.x).toBeCloseTo(heading!.x);
+  expect(socials!.y).toBeGreaterThan(heading!.y);
+  const [labelInstagram, makidInstagram, threads, telegram] = await links.getByRole("link").evaluateAll((anchors) => anchors.map((anchor) => {
+    const { x, y } = anchor.getBoundingClientRect();
+    return { x, y };
+  }));
+  expect(threads.x).toBeCloseTo(labelInstagram.x);
+  expect(telegram.x).toBeCloseTo(makidInstagram.x);
+  expect(threads.y).toBeCloseTo(telegram.y);
+  expect(threads.y).toBeGreaterThan(labelInstagram.y);
+  for (const [platform, name, url] of [
+    ["instagram", "Instagram @mfactory.records", "https://www.instagram.com/mfactory.records/"],
+    ["instagram", "Instagram @makid_factory_music", "https://www.instagram.com/makid_factory_music/"],
+    ["threads", "Threads @mfactory.records", "https://www.threads.com/@mfactory.records"],
+    ["telegram", "Telegram @MAKID_mfm", "https://t.me/MAKID_mfm"],
+  ]) {
+    const link = links.getByRole("link", { name, exact: true });
+    await expect(link).toHaveAttribute("href", url);
+    await expect(link.locator("img")).toHaveAttribute("src", `/assets/social/${platform}.svg`);
+  }
+
+  const mapUrl = "https://www.google.com/maps/search/?api=1&query=Dubai%2C%20United%20Arab%20Emirates";
+  await context.route(mapUrl, (route) => route.fulfill({ contentType: "text/plain", body: "Dubai" }));
+  const city = contacts.getByRole("link", { name: "Dubai" });
+  const [map] = await Promise.all([page.waitForEvent("popup"), city.click()]);
+  await expect(map).toHaveURL(mapUrl);
+  await expect(page).toHaveURL(/\/en$/);
 });

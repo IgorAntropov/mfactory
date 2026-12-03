@@ -28,12 +28,17 @@ export type Artist = {
 export type PublicationStatus = "draft" | "published";
 export type LocalizedText = Partial<Record<Locale, string>>;
 export type PlatformLink = { name: string; url: string };
+export type SocialLink = PlatformLink & {
+  platform: "instagram" | "threads" | "telegram";
+  caption: string;
+};
 
 export type Label = {
   name: string;
   copyrightFrom: number;
   description?: LocalizedText;
-  contacts?: readonly PlatformLink[];
+  contacts?: readonly SocialLink[];
+  location?: { name: Record<Locale, string>; mapUrl: string };
 };
 
 export type CatalogArtist = {

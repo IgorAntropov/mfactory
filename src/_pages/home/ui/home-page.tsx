@@ -40,7 +40,7 @@ export async function HomePage() {
         </Heading>
       </div>
       {artists}
-      <HomeContacts locale={locale} links={label.contacts} />
+      <HomeContacts locale={locale} label={label} />
     </main>
   );
 }

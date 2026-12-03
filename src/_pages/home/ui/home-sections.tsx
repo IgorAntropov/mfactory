@@ -152,7 +152,7 @@ export async function HomeSections({ landing, catalog, featuredArtistId, locale,
         </section>
       )}
 
-      <HomeContacts locale={locale} links={catalog.label.contacts} notes={landing.contacts} />
+      <HomeContacts locale={locale} label={catalog.label} notes={landing.contacts} />
     </>
   );
 }
