@@ -8,7 +8,6 @@ import type { Artist } from "@/entities/catalog";
 import { cn } from "@/shared/lib/cn";
 import { useArtistRail } from "../model/use-artist-rail";
 import styles from "./artist-carousel.module.css";
-import { PreviewPlayer } from "./preview-player";
 import { TrackDialog, type TrackSelection } from "./track-dialog";
 import { TrackPanel } from "./track-panel";
 
@@ -76,10 +75,6 @@ export function ArtistCarousel({ artists, featuredIndex, direction }: {
         </div>
       </div>
       <TrackDialog selection={selection} onClose={() => setSelection(null)} />
-      <PreviewPlayer afterStop={() => {
-        const card = railRef.current?.children[active] as HTMLButtonElement | undefined;
-        card?.focus({ preventScroll: true });
-      }} />
     </section>
   );
 }

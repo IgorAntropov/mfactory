@@ -14,7 +14,7 @@ type PlaybackStatus = "idle" | "loading" | "playing" | "paused" | "ended" | "err
 type Playback = {
   track: PlayableTrack | null;
   status: PlaybackStatus;
-  toggle: (track: PlayableTrack) => void;
+  toggle: (track: PlayableTrack, opener?: HTMLButtonElement) => void;
   stop: () => void;
 };
 
@@ -23,6 +23,7 @@ const PlaybackContext = createContext<Playback | null>(null);
 export function PlaybackProvider({ children }: { children: ReactNode }) {
   const audio = useRef<HTMLAudioElement>(null);
   const current = useRef<PlayableTrack | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const [track, setTrack] = useState<PlayableTrack | null>(null);
   const [status, setStatus] = useState<PlaybackStatus>("idle");
 
@@ -30,9 +31,10 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     if (current.current) setStatus(status);
   }
 
-  function toggle(next: PlayableTrack) {
+  function toggle(next: PlayableTrack, opener?: HTMLButtonElement) {
     const element = audio.current;
     if (!element) return;
+    if (opener) trigger.current = opener;
     if (current.current?.id === next.id && !element.paused && !element.ended) {
       element.pause();
       return;
@@ -62,6 +64,9 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     element.pause();
     element.removeAttribute("src");
     element.load();
+    const opener = trigger.current;
+    trigger.current = null;
+    if (opener?.isConnected && !opener.closest("[inert], [hidden]")) opener.focus({ preventScroll: true });
   }
 
   return (

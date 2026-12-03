@@ -13,7 +13,6 @@
   background: var(--bg);
   color: var(--ink);
 }
-.section:has(.sample-player) { padding-block-end: 7rem; }
 :global(body):has(.track-dialog[open]) { overflow: hidden; }
 .section button { cursor: pointer; }
 .section button:focus-visible, .section a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -198,26 +197,6 @@
 .track-caption { display: flex; align-items: baseline; justify-content: space-between; gap: .35rem; padding: .18rem .3rem; }
 .track-name { min-inline-size: 0; font-size: .86rem; font-weight: 665; line-height: 1.25; overflow-wrap: anywhere; }
 .duration { color: var(--muted); font: .72rem ui-monospace, monospace; white-space: nowrap; }
-.sample-player {
-  position: fixed;
-  z-index: 2;
-  inset-inline: max(.75rem, calc((100% - 27rem) / 2));
-  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-  padding: .5rem;
-  border: 1px solid #759b8d;
-  border-radius: 1rem;
-  background: #1b2421ed;
-  box-shadow: 0 .55rem 2rem #0008;
-  backdrop-filter: blur(16px);
-}
-.sample-player .direction { flex: 0 0 auto; }
-.sample-copy { display: grid; gap: .16rem; flex: 1; min-inline-size: 0; padding-inline: .45rem; }
-.sample-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
-.sample-copy span { color: var(--muted); font-size: .73rem; }
-
 .track-dialog {
   position: fixed;
   inset: 0;

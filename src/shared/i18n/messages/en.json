@@ -33,5 +33,19 @@
       "ended": "Demo audio ended",
       "error": "Demo audio unavailable"
     }
+  },
+  "Catalog": {
+    "artists": "Artists",
+    "releases": "Releases",
+    "noArtists": "Artist profiles will appear when the roster is published.",
+    "noReleases": "Releases will appear when the catalog is published."
+  },
+  "AudioPlayer": {
+    "idle": "Ready",
+    "loading": "Loading…",
+    "playing": "Playing",
+    "paused": "Paused",
+    "ended": "Playback ended",
+    "error": "Audio unavailable"
   }
 }

@@ -50,7 +50,7 @@ export function TrackCard({ artist, track, open }: {
             className={cn(styles["deck-play"], styles.transport)}
             aria-label={t(pausing ? "pause" : "play", { track: track.title })}
             data-pausing={pausing || undefined}
-            onClick={() => playback.toggle({ id: track.id, artist: artist.name, title: track.title, audioUrl })}
+            onClick={(event) => playback.toggle({ id: track.id, artist: artist.name, title: track.title, audioUrl }, event.currentTarget)}
           >
             <span className={styles["transport-glyph"]} aria-hidden="true" />
           </button>
