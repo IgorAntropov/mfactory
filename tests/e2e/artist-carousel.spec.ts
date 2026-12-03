@@ -91,7 +91,8 @@ test("loads one audio source only after the dedicated Play button", async ({ pag
   await expect(page.locator("audio")).not.toHaveAttribute("src");
   expect(mediaRequests).toEqual([]);
 
-  const play = page.getByRole("button", { name: "Play “Track 3.1”" });
+  const panel = page.getByRole("region", { name: "Tracks", exact: true });
+  const play = panel.getByRole("button", { name: "Play “Track 3.1”" });
   const bounds = await play.boundingBox();
   expect(bounds?.width).toBeGreaterThanOrEqual(44);
   expect(bounds?.height).toBeGreaterThanOrEqual(44);
@@ -106,7 +107,7 @@ test("loads one audio source only after the dedicated Play button", async ({ pag
   await expect.poll(() => page.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(true);
   await player.getByRole("button", { name: "Play “Track 3.1”" }).click();
   await expect.poll(() => page.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(false);
-  await page.getByRole("button", { name: "Play “Track 3.2”" }).click();
+  await panel.getByRole("button", { name: "Play “Track 3.2”" }).click();
   await expect(player.getByText("Track 3.2", { exact: true })).toBeVisible();
   await expect(page.locator("audio")).toHaveCount(1);
   await player.getByRole("button", { name: "Close player" }).click();

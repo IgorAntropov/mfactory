@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("covers the viewport without resizing the footer and docks above it", async ({ page }) => {
   await page.goto("/en");
   await page.getByRole("button", { name: "Artist 3", exact: true }).click();
-  const play = page.getByRole("button", { name: "Play “Track 3.1”" });
+  const play = page.getByRole("region", { name: "Tracks", exact: true }).getByRole("button", { name: "Play “Track 3.1”" });
   await expect(play).toBeVisible();
   await page.locator("#artist-tracks").evaluate((drawer) =>
     Promise.all(drawer.getAnimations().map((animation) => animation.finished)).then(() => undefined),

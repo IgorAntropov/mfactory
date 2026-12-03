@@ -1,7 +1,16 @@
 {
   "Home": {
     "title": "Music label",
-    "description": "Independent electronic music label based in Dubai."
+    "description": "Independent electronic music label based in Dubai.",
+    "browseReleases": "Explore releases",
+    "about": "About the label",
+    "previewNote": "Preview with sample content",
+    "latestReleases": "Latest releases",
+    "trackSelection": "Track selection",
+    "contacts": "Contacts",
+    "collaboration": "Collaboration",
+    "booking": "Booking",
+    "demos": "Demo submissions"
   },
   "ArtistCarousel": {
     "artists": "Artists",

@@ -7,6 +7,12 @@ type Localized = Partial<Record<Locale, string>>;
 type LocalTrack = Omit<Track, "description"> & { description?: Localized };
 type LocalArtist = Omit<Artist, "bio" | "tracks"> & { bio?: Localized; tracks: LocalTrack[] };
 type LocalCatalog = { featuredIndex: number; artists: LocalArtist[] };
+export type LandingPreview = {
+  headline: string;
+  intro: string;
+  description: string;
+  contacts: Record<"collaboration" | "booking" | "demos", string>;
+};
 
 const previewAssets = /^(?:(?:covers|portraits)\/[a-z\d_-]+\.(?:webp|png)|sample\.(?:mp3|wav|peaks\.json))$/i;
 const contentTypes = { webp: "image/webp", png: "image/png", mp3: "audio/mpeg", wav: "audio/wav", json: "application/json" } as const;
@@ -49,6 +55,16 @@ export async function getPreviewCatalog(locale: Locale) {
       })),
     })),
   };
+}
+
+export async function getPreviewLanding(locale: Locale): Promise<LandingPreview | null> {
+  if (!isCatalogPreviewEnabled()) return null;
+
+  const file = await readCatalogFile("landing.json");
+  if (!file) return null;
+
+  const messages = JSON.parse(file.toString("utf8")) as Partial<Record<Locale, LandingPreview>>;
+  return messages[locale] ?? messages.en ?? null;
 }
 
 function previewUrl(file: string) {

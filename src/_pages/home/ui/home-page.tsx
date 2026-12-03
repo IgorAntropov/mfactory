@@ -1,14 +1,35 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { getPreviewCatalog } from "@/entities/catalog/index.server";
+import { getCatalog, getPreviewCatalog, getPreviewLanding } from "@/entities/catalog/index.server";
 import { Heading } from "@/shared/ui";
 import { ArtistCarousel } from "@/widgets/artist-carousel";
+import { HomeSections } from "./home-sections";
 
 export async function HomePage() {
-  const t = await getTranslations("Home");
   const locale = await getLocale();
-  const catalog = await getPreviewCatalog(locale);
+  const [t, catalog, landing] = await Promise.all([
+    getTranslations("Home"),
+    getPreviewCatalog(locale),
+    getPreviewLanding(locale),
+  ]);
   const messages = catalog ? await getMessages() : undefined;
+  const artists = catalog && messages ? (
+    <NextIntlClientProvider messages={{ ArtistCarousel: messages.ArtistCarousel }}>
+      <ArtistCarousel
+        artists={catalog.artists}
+        featuredIndex={catalog.featuredIndex}
+        direction={locale === "ar" ? "rtl" : "ltr"}
+      />
+    </NextIntlClientProvider>
+  ) : null;
+
+  if (landing && catalog) {
+    return (
+      <main id="main-content" tabIndex={-1}>
+        <HomeSections landing={landing} catalog={await getCatalog(locale)} featuredArtistId={catalog.artists[catalog.featuredIndex]?.id} locale={locale} artists={artists} />
+      </main>
+    );
+  }
 
   return (
     <main id="main-content" tabIndex={-1}>
@@ -17,15 +38,7 @@ export async function HomePage() {
           {t("title")}
         </Heading>
       </div>
-      {catalog && messages && (
-        <NextIntlClientProvider messages={{ ArtistCarousel: messages.ArtistCarousel }}>
-          <ArtistCarousel
-            artists={catalog.artists}
-            featuredIndex={catalog.featuredIndex}
-            direction={locale === "ar" ? "rtl" : "ltr"}
-          />
-        </NextIntlClientProvider>
-      )}
+      {artists}
     </main>
   );
 }
