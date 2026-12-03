@@ -1,0 +1,66 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { Locale } from "@/shared/i18n/routing";
+import type { Artist, Track } from "./model/catalog";
+
+type Localized = Partial<Record<Locale, string>>;
+type LocalTrack = Omit<Track, "description"> & { description?: Localized };
+type LocalArtist = Omit<Artist, "bio" | "tracks"> & { bio?: Localized; tracks: LocalTrack[] };
+type LocalCatalog = { featuredIndex: number; artists: LocalArtist[] };
+
+const previewAssets = /^(?:(?:covers|portraits)\/[a-z\d_-]+\.(?:webp|png)|sample\.(?:mp3|wav))$/i;
+const contentTypes = { webp: "image/webp", png: "image/png", mp3: "audio/mpeg", wav: "audio/wav" } as const;
+
+export const isCatalogPreviewEnabled = () => process.env.MFACTORY_CATALOG_PREVIEW === "1";
+
+async function readCatalogFile(file: string) {
+  try {
+    if (process.env.MFACTORY_CATALOG_FIXTURE === "1") {
+      return await readFile(join(process.cwd(), ".local/catalog-fixture", file));
+    }
+    return await readFile(join(process.cwd(), "docs/artist-carousel/catalog", file));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+export async function getPreviewCatalog(locale: Locale) {
+  if (!isCatalogPreviewEnabled()) return null;
+
+  const source = await readCatalogFile("catalog.json");
+  if (!source) return null;
+
+  const { featuredIndex, artists } = JSON.parse(source.toString("utf8")) as LocalCatalog;
+  if (!artists.length) return null;
+
+  return {
+    featuredIndex: Math.min(Math.max(0, featuredIndex), artists.length - 1),
+    artists: artists.map(({ bio, portrait, tracks, ...artist }): Artist => ({
+      ...artist,
+      portrait: previewUrl(portrait),
+      bio: bio?.[locale] ?? bio?.en,
+      tracks: tracks.map(({ description, cover, audioUrl, ...track }) => ({
+        ...track,
+        cover: previewUrl(cover),
+        audioUrl: audioUrl ? previewUrl(audioUrl) : undefined,
+        description: description?.[locale] ?? description?.en,
+      })),
+    })),
+  };
+}
+
+function previewUrl(file: string) {
+  if (!previewAssets.test(file)) throw new Error(`Invalid preview asset: ${file}`);
+  return `/catalog-preview/${file}`;
+}
+
+export async function getPreviewAsset(file: string) {
+  if (!isCatalogPreviewEnabled() || !previewAssets.test(file)) return null;
+
+  const bytes = await readCatalogFile(file);
+  if (!bytes) return null;
+
+  const extension = file.slice(file.lastIndexOf(".") + 1).toLowerCase() as keyof typeof contentTypes;
+  return { bytes: new Uint8Array(bytes), contentType: contentTypes[extension] };
+}
