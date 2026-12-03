@@ -18,6 +18,8 @@ export default defineConfig({
     env: {
       MFACTORY_CATALOG_PREVIEW: "1",
       MFACTORY_CATALOG_FIXTURE: "1",
+      MFACTORY_SITE_URL: "https://label.example",
+      MFACTORY_ENABLE_INDEXING: "1",
     },
     url: origin,
     timeout: 60_000,

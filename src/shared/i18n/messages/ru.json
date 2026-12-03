@@ -38,7 +38,11 @@
     "artists": "Артисты",
     "releases": "Релизы",
     "noArtists": "Профили артистов появятся после публикации состава лейбла.",
-    "noReleases": "Релизы появятся после публикации каталога."
+    "noReleases": "Релизы появятся после публикации каталога.",
+    "artistsDescription": "Артисты лейбла M Factory Records.",
+    "releasesDescription": "Релизы лейбла M Factory Records.",
+    "artistDescription": "Профиль и музыка артиста {name} на M Factory Records.",
+    "releaseDescription": "Треклист и участники релиза {name} на M Factory Records."
   },
   "AudioPlayer": {
     "idle": "Готов к воспроизведению",

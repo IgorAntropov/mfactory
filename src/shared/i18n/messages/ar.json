@@ -38,7 +38,11 @@
     "artists": "الفنانون",
     "releases": "الإصدارات",
     "noArtists": "ستظهر ملفات الفنانين بعد نشر قائمة الفنانين.",
-    "noReleases": "ستظهر الإصدارات بعد نشر الكتالوج."
+    "noReleases": "ستظهر الإصدارات بعد نشر الكتالوج.",
+    "artistsDescription": "تعرّف على فناني M Factory Records.",
+    "releasesDescription": "استكشف إصدارات M Factory Records.",
+    "artistDescription": "ملف الفنان {name} وموسيقاه على M Factory Records.",
+    "releaseDescription": "قائمة المقطوعات والمشاركين في إصدار {name} على M Factory Records."
   },
   "AudioPlayer": {
     "idle": "جاهز للتشغيل",

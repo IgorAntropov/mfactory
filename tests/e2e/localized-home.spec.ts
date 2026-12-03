@@ -17,7 +17,7 @@ for (const { locale, direction, title } of pages) {
   test(`serves the ${locale} home page with localized HTML`, async ({ page }) => {
     const response = await page.goto(`/${locale}`);
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(title);
+    await expect(page).toHaveTitle(`${title} | M Factory Records`);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("html")).toHaveAttribute("dir", direction);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();

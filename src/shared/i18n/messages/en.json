@@ -38,7 +38,11 @@
     "artists": "Artists",
     "releases": "Releases",
     "noArtists": "Artist profiles will appear when the roster is published.",
-    "noReleases": "Releases will appear when the catalog is published."
+    "noReleases": "Releases will appear when the catalog is published.",
+    "artistsDescription": "Explore the artists of M Factory Records.",
+    "releasesDescription": "Explore the releases of M Factory Records.",
+    "artistDescription": "Artist profile and music by {name} on M Factory Records.",
+    "releaseDescription": "Track list and credits for {name} on M Factory Records."
   },
   "AudioPlayer": {
     "idle": "Ready",
