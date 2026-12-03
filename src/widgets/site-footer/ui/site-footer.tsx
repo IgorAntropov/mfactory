@@ -8,7 +8,7 @@ export async function SiteFooter({ locale, name, firstYear }: { locale: Locale; 
   const t = await getTranslations({ locale, namespace: "Site" });
 
   return (
-    <footer className="mt-auto border-t">
+    <footer className="mt-auto border-t" data-site-footer>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
         <Copyright name={name} firstYear={firstYear} serverYear={new Date().getUTCFullYear()} />
         <LanguagePicker

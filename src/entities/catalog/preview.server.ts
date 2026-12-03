@@ -8,8 +8,8 @@ type LocalTrack = Omit<Track, "description"> & { description?: Localized };
 type LocalArtist = Omit<Artist, "bio" | "tracks"> & { bio?: Localized; tracks: LocalTrack[] };
 type LocalCatalog = { featuredIndex: number; artists: LocalArtist[] };
 
-const previewAssets = /^(?:(?:covers|portraits)\/[a-z\d_-]+\.(?:webp|png)|sample\.(?:mp3|wav))$/i;
-const contentTypes = { webp: "image/webp", png: "image/png", mp3: "audio/mpeg", wav: "audio/wav" } as const;
+const previewAssets = /^(?:(?:covers|portraits)\/[a-z\d_-]+\.(?:webp|png)|sample\.(?:mp3|wav|peaks\.json))$/i;
+const contentTypes = { webp: "image/webp", png: "image/png", mp3: "audio/mpeg", wav: "audio/wav", json: "application/json" } as const;
 
 export const isCatalogPreviewEnabled = () => process.env.MFACTORY_CATALOG_PREVIEW === "1";
 
@@ -40,10 +40,11 @@ export async function getPreviewCatalog(locale: Locale) {
       ...artist,
       portrait: previewUrl(portrait),
       bio: bio?.[locale] ?? bio?.en,
-      tracks: tracks.map(({ description, cover, audioUrl, ...track }) => ({
+      tracks: tracks.map(({ description, cover, audioUrl, waveformUrl, ...track }) => ({
         ...track,
         cover: previewUrl(cover),
         audioUrl: audioUrl ? previewUrl(audioUrl) : undefined,
+        waveformUrl: waveformUrl ? previewUrl(waveformUrl) : undefined,
         description: description?.[locale] ?? description?.en,
       })),
     })),

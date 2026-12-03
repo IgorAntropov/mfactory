@@ -48,6 +48,7 @@ function fromPreview(artists: readonly Artist[], locale: Locale): CatalogContent
           position: index + 1,
           durationSeconds: track.durationSeconds,
           audioUrl: track.audioUrl,
+          waveformUrl: track.waveformUrl,
           platforms: track.platforms,
         });
       });

@@ -76,8 +76,4 @@
   body {
     @apply bg-background font-sans text-foreground;
   }
-
-  body:has([data-site-player]) {
-    padding-block-end: 5rem;
-  }
 }

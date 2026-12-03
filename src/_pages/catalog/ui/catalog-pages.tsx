@@ -103,7 +103,12 @@ function ArtistCredits({ artists, locale }: { artists: readonly CatalogArtist[];
   );
 }
 
-async function TrackList({ tracks, artists, locale }: { tracks: readonly CatalogTrack[]; artists: readonly CatalogArtist[]; locale: Locale }) {
+async function TrackList({ tracks, artists, releases, locale }: {
+  tracks: readonly CatalogTrack[];
+  artists: readonly CatalogArtist[];
+  releases: readonly CatalogRelease[];
+  locale: Locale;
+}) {
   const t = await getTranslations({ locale, namespace: "ArtistCarousel" });
   return (
     <ol className="divide-y border-y">
@@ -123,7 +128,14 @@ async function TrackList({ tracks, artists, locale }: { tracks: readonly Catalog
               <bdi className="text-sm tabular-nums text-muted-foreground">{minutes}:{seconds}</bdi>
               {track.audioUrl && (
                 <TrackPlayButton
-                  track={{ id: track.id, artist: credits.map(({ name }) => name).join(", "), title: track.title, audioUrl: track.audioUrl }}
+                  track={{
+                    id: track.id,
+                    artist: credits.map(({ name }) => name).join(", "),
+                    title: track.title,
+                    audioUrl: track.audioUrl,
+                    cover: releases.find(({ id }) => id === track.releaseId)?.cover,
+                    waveformUrl: track.waveformUrl,
+                  }}
                   playLabel={t("play", { track: track.title })}
                   pauseLabel={t("pause", { track: track.title })}
                 />
@@ -164,7 +176,7 @@ export async function ArtistPage({ artist, artists, releases, tracks, locale }: 
       {!!tracks.length && (
         <section className="mt-10">
           <Heading as="h2" className="mb-4">{g("tracks")}</Heading>
-          <TrackList tracks={tracks} artists={artists} locale={locale} />
+          <TrackList tracks={tracks} artists={artists} releases={releases} locale={locale} />
         </section>
       )}
     </main>
@@ -195,7 +207,7 @@ export async function ReleasePage({ release, artists, tracks, locale }: {
       {!!tracks.length && (
         <section className="mt-10">
           <Heading as="h2" className="mb-4">{g("tracks")}</Heading>
-          <TrackList tracks={tracks} artists={artists} locale={locale} />
+          <TrackList tracks={tracks} artists={artists} releases={[release]} locale={locale} />
         </section>
       )}
     </main>

@@ -20,6 +20,7 @@ const artists = Array.from({ length: 5 }, (_, artistIndex) => {
         releaseYear: 2026,
         cover: "covers/fixture.png",
         audioUrl: "sample.wav",
+        waveformUrl: "sample.peaks.json",
       };
     }),
   };
@@ -41,10 +42,21 @@ audio.writeUInt16LE(16, 34);
 audio.write("data", 36);
 audio.writeUInt32LE(dataLength, 40);
 
+const peaks = Array.from({ length: 128 }, (_, index) => {
+  const start = index * 500;
+  const amplitude = 0.22 + 0.68 * Math.abs(Math.sin(index * 0.27));
+  for (let frame = start; frame < start + 500; frame++) {
+    const sample = Math.sin(2 * Math.PI * 110 * frame / rate) * amplitude;
+    audio.writeInt16LE(Math.round(sample * 4096), 44 + frame * 2);
+  }
+  return Math.round(amplitude * 1000) / 1000;
+});
+
 await Promise.all(["portraits", "covers"].map((directory) => mkdir(join(root, directory), { recursive: true })));
 await Promise.all([
   writeFile(join(root, "catalog.json"), JSON.stringify({ featuredIndex: 2, artists })),
   writeFile(join(root, "sample.wav"), audio),
+  writeFile(join(root, "sample.peaks.json"), JSON.stringify(peaks)),
   copyFile("public/assets/player/vinyl-blank.png", join(root, "portraits/fixture.png")),
   copyFile("public/assets/player/vinyl-blank.png", join(root, "covers/fixture.png")),
 ]);

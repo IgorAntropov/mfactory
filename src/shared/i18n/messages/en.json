@@ -50,7 +50,9 @@
     "playing": "Playing",
     "paused": "Paused",
     "ended": "Playback ended",
-    "error": "Audio unavailable"
+    "error": "Audio unavailable",
+    "seek": "Seek",
+    "seekTime": "{position} of {duration}"
   },
   "Site": {
     "home": "Home",

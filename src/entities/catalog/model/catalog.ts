@@ -12,6 +12,7 @@ export type Track = {
   releaseYear: number;
   cover: string;
   audioUrl?: string;
+  waveformUrl?: string;
   description?: string;
   platforms?: readonly { name: string; url: string }[];
 };
@@ -69,6 +70,7 @@ export type CatalogTrack = {
   durationSeconds: number;
   version?: string;
   audioUrl?: string;
+  waveformUrl?: string;
   platforms?: readonly PlatformLink[];
 };
 

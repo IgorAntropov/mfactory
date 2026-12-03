@@ -1,12 +1,17 @@
 "use client";
 
-import { Pause, Play, X } from "lucide-react";
+import { Music2, Pause, Play, X } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { usePlayback } from "@/features/play-track";
 import { Button } from "@/shared/ui";
+import { useFooterDock } from "../model/use-footer-dock";
+import styles from "./audio-player.module.css";
+import { AudioWaveform } from "./audio-waveform";
 
 export function AudioPlayer({ preview }: { preview: boolean }) {
   const { track, status, toggle, stop } = usePlayback();
+  const overlay = useFooterDock(Boolean(track));
   const t = useTranslations("ArtistCarousel");
   const a = useTranslations("AudioPlayer");
   if (!track) return null;
@@ -14,23 +19,45 @@ export function AudioPlayer({ preview }: { preview: boolean }) {
   const ToggleIcon = pausing ? Pause : Play;
 
   return (
-    <section
-      className="fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center gap-2 rounded-xl border border-primary/40 bg-card/95 p-2 text-card-foreground shadow-lg backdrop-blur-md"
-      aria-label={t("player")}
-      data-site-player
-    >
-      <div className="grid min-w-0 flex-1 gap-0.5 px-2">
-        <strong className="truncate text-sm" dir="auto">{track.title}</strong>
-        <span className="text-xs text-muted-foreground">
-          <bdi>{track.artist}</bdi> · <span role="status">{preview ? t(`playback.${status}`) : a(status)}</span>
-        </span>
-      </div>
-      <Button type="button" className="size-11 shrink-0 rounded-full" variant="outline" size="icon" aria-label={t(pausing ? "pause" : "play", { track: track.title })} onClick={() => toggle(track)}>
-        <ToggleIcon aria-hidden="true" size={17} />
-      </Button>
-      <Button type="button" className="size-11 shrink-0 rounded-full" variant="outline" size="icon" aria-label={t("closePlayer")} onClick={stop}>
-        <X aria-hidden="true" size={20} />
-      </Button>
-    </section>
+    <div className={styles.overlay} ref={overlay}>
+      <section className={styles.panel} aria-label={t("player")} data-site-player>
+        <div className={styles.content}>
+          <div className={styles.identity}>
+            <div className={styles.cover}>
+              {track.cover ? (
+                <Image
+                  src={track.cover}
+                  fill
+                  sizes="56px"
+                  alt=""
+                  unoptimized={!track.cover.startsWith("/") || track.cover.startsWith("/catalog-preview/")}
+                />
+              ) : <Music2 size={21} aria-hidden="true" />}
+            </div>
+            <div className={styles.text}>
+              <strong className={styles.title} dir="auto">{track.title}</strong>
+              <span className={styles.subtitle}>
+                <bdi>{track.artist}</bdi> · <span role="status">{preview ? t(`playback.${status}`) : a(status)}</span>
+              </span>
+            </div>
+          </div>
+          <AudioWaveform url={track.waveformUrl} />
+          <div className={styles.controls}>
+            <Button
+              type="button"
+              className={styles.control}
+              size="icon"
+              aria-label={t(pausing ? "pause" : "play", { track: track.title })}
+              onClick={() => toggle(track)}
+            >
+              <ToggleIcon aria-hidden="true" size={18} />
+            </Button>
+            <Button type="button" className={styles.close} variant="ghost" size="icon" aria-label={t("closePlayer")} onClick={stop}>
+              <X aria-hidden="true" size={19} />
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

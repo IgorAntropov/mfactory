@@ -1,12 +1,14 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 
 type PlayableTrack = {
   id: string;
   title: string;
   artist: string;
   audioUrl: string;
+  cover?: string;
+  waveformUrl?: string;
 };
 
 type PlaybackStatus = "idle" | "loading" | "playing" | "paused" | "ended" | "error";
@@ -19,6 +21,9 @@ type Playback = {
 };
 
 const PlaybackContext = createContext<Playback | null>(null);
+type Timeline = { position: number; duration: number };
+const emptyTimeline: Timeline = { position: 0, duration: 0 };
+const TimelineContext = createContext<(Timeline & { seek: (position: number) => void }) | null>(null);
 
 export function PlaybackProvider({ children }: { children: ReactNode }) {
   const audio = useRef<HTMLAudioElement>(null);
@@ -26,12 +31,27 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const trigger = useRef<HTMLButtonElement | null>(null);
   const [track, setTrack] = useState<PlayableTrack | null>(null);
   const [status, setStatus] = useState<PlaybackStatus>("idle");
+  const [timeline, setTimeline] = useState(emptyTimeline);
 
-  function update(status: PlaybackStatus) {
+  const update = useCallback((status: PlaybackStatus) => {
     if (current.current) setStatus(status);
+  }, []);
+
+  function syncTimeline(element: HTMLAudioElement) {
+    if (!current.current || !Number.isFinite(element.duration) || element.duration <= 0) return;
+    const duration = element.duration;
+    const position = Math.min(element.currentTime, duration);
+    setTimeline((previous) => previous.position === position && previous.duration === duration ? previous : { position, duration });
   }
 
-  function toggle(next: PlayableTrack, opener?: HTMLButtonElement) {
+  const seek = useCallback((position: number) => {
+    const element = audio.current;
+    if (!current.current || !element || !Number.isFinite(element.duration) || !Number.isFinite(position)) return;
+    element.currentTime = Math.max(0, Math.min(position, element.duration));
+    setTimeline({ position: element.currentTime, duration: element.duration });
+  }, []);
+
+  const toggle = useCallback((next: PlayableTrack, opener?: HTMLButtonElement) => {
     const element = audio.current;
     if (!element) return;
     if (opener) trigger.current = opener;
@@ -44,6 +64,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       element.pause();
       current.current = next;
       setTrack(next);
+      setTimeline(emptyTimeline);
       element.src = next.audioUrl;
     }
 
@@ -53,29 +74,38 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         update("error");
       }
     });
-  }
+  }, [update]);
 
-  function stop() {
+  const stop = useCallback(() => {
     const element = audio.current;
     if (!element) return;
     current.current = null;
     setTrack(null);
     setStatus("idle");
+    setTimeline(emptyTimeline);
     element.pause();
     element.removeAttribute("src");
     element.load();
     const opener = trigger.current;
     trigger.current = null;
     if (opener?.isConnected && !opener.closest("[inert], [hidden]")) opener.focus({ preventScroll: true });
-  }
+  }, []);
+
+  const player = useMemo(() => ({ track, status, toggle, stop }), [track, status, toggle, stop]);
+  const playhead = useMemo(() => ({ ...timeline, seek }), [timeline, seek]);
 
   return (
-    <PlaybackContext.Provider value={{ track, status, toggle, stop }}>
+    <PlaybackContext.Provider value={player}>
+      <TimelineContext.Provider value={playhead}>
       {children}
       <audio
         ref={audio}
         preload="none"
         hidden
+        onLoadedMetadata={(event) => syncTimeline(event.currentTarget)}
+        onDurationChange={(event) => syncTimeline(event.currentTarget)}
+        onTimeUpdate={(event) => syncTimeline(event.currentTarget)}
+        onSeeked={(event) => syncTimeline(event.currentTarget)}
         onPlaying={() => update("playing")}
         onWaiting={(event) => {
           if (!event.currentTarget.paused) update("loading");
@@ -86,8 +116,15 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         onEnded={() => update("ended")}
         onError={() => update("error")}
       />
+      </TimelineContext.Provider>
     </PlaybackContext.Provider>
   );
+}
+
+export function usePlaybackTimeline() {
+  const timeline = useContext(TimelineContext);
+  if (!timeline) throw new Error("PlaybackProvider is required");
+  return timeline;
 }
 
 export function usePlayback() {
