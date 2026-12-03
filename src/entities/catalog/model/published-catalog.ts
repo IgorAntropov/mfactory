@@ -7,8 +7,8 @@ export const publishedCatalog: CatalogContent = {
     contacts: [
       { platform: "instagram", caption: "@mfactory.records", name: "Instagram @mfactory.records", url: "https://www.instagram.com/mfactory.records/" },
       { platform: "instagram", caption: "@makid_factory_music", name: "Instagram @makid_factory_music", url: "https://www.instagram.com/makid_factory_music/" },
-      { platform: "threads", caption: "Threads", name: "Threads @mfactory.records", url: "https://www.threads.com/@mfactory.records" },
-      { platform: "telegram", caption: "Telegram", name: "Telegram @MAKID_mfm", url: "https://t.me/MAKID_mfm" },
+      { platform: "threads", caption: "@mfactory.records", name: "Threads @mfactory.records", url: "https://www.threads.com/@mfactory.records" },
+      { platform: "telegram", caption: "@MAKID_mfm", name: "Telegram @MAKID_mfm", url: "https://t.me/MAKID_mfm" },
     ],
     location: {
       name: { en: "Dubai", ru: "Дубай", ar: "دبي" },

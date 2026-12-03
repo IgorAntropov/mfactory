@@ -80,6 +80,7 @@ test("shows track artwork and credits and links to the label's social profiles a
     const link = links.getByRole("link", { name, exact: true });
     await expect(link).toHaveAttribute("href", url);
     await expect(link.locator("img")).toHaveAttribute("src", `/assets/social/${platform}.svg`);
+    await expect(link).toHaveText(name.split(" ")[1]);
   }
 
   const mapUrl = "https://www.google.com/maps/search/?api=1&query=Dubai%2C%20United%20Arab%20Emirates";
