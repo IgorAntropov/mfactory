@@ -76,7 +76,7 @@ export async function CatalogIndex({ locale, section }: { locale: Locale; sectio
     : catalog.releases.map((release) => ({ slug: release.slug, name: release.title, image: release.cover, date: release.releaseDate }));
 
   return (
-    <main className={contentWidth}>
+    <main id="main-content" tabIndex={-1} className={contentWidth}>
       <Heading as="h1" variant="display" className="mb-8">{t(section)}</Heading>
       {entries.length ? (
         <ul className={cards}>
@@ -142,7 +142,7 @@ export async function ArtistPage({ artist, artists, releases, tracks, locale }: 
   const [t, g] = await Promise.all([getTranslations({ locale, namespace: "Catalog" }), getTranslations({ locale, namespace: "ArtistCarousel" })]);
   const bio = translate(artist.bio, locale);
   return (
-    <main className={contentWidth}>
+    <main id="main-content" tabIndex={-1} className={contentWidth}>
       <Link href={sitePath(locale, "artists")} className="text-primary underline-offset-4 hover:underline">{t("artists")}</Link>
       <header className="my-7 grid items-end gap-6 sm:grid-cols-[auto_1fr]">
         <CatalogImage src={artist.portrait} sizes="(max-width: 640px) 160px, 224px" className="w-40 sm:w-56" />
@@ -177,7 +177,7 @@ export async function ReleasePage({ release, artists, tracks, locale }: {
   const [t, g] = await Promise.all([getTranslations({ locale, namespace: "Catalog" }), getTranslations({ locale, namespace: "ArtistCarousel" })]);
   const description = translate(release.description, locale);
   return (
-    <main className={contentWidth}>
+    <main id="main-content" tabIndex={-1} className={contentWidth}>
       <Link href={sitePath(locale, "releases")} className="text-primary underline-offset-4 hover:underline">{t("releases")}</Link>
       <header className="my-7 grid items-end gap-6 sm:grid-cols-[auto_1fr]">
         <CatalogImage src={release.cover} sizes="(max-width: 640px) 160px, 224px" className="w-40 sm:w-56" />

@@ -3,6 +3,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import { localePreference } from "@/shared/i18n/preference";
 import { routing, type Locale } from "@/shared/i18n/routing";
 
+export function GET(request: NextRequest) {
+  const saved = request.cookies.get(localePreference.name)?.value;
+  return NextResponse.json(
+    { locale: hasLocale(routing.locales, saved) ? saved : null },
+    { headers: { "Cache-Control": "private, no-store" } },
+  );
+}
+
 function localizedDestination(request: NextRequest, locale: Locale, returnTo: FormDataEntryValue | null) {
   const fallback = new URL(`/${locale}`, request.url);
   if (typeof returnTo !== "string" || !returnTo.startsWith("/")) return fallback;

@@ -11,7 +11,7 @@ export async function HomePage() {
   const messages = catalog ? await getMessages() : undefined;
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <div className="mx-auto max-w-5xl p-[clamp(1.5rem,5vw,4rem)]">
         <Heading as="h1" variant="display">
           {t("title")}
