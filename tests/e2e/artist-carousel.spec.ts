@@ -1,5 +1,36 @@
 import { expect, test } from "@playwright/test";
 
+test("scrolls the artist rail to the top and restores the position on collapse", async ({ page }) => {
+  await page.goto("/en");
+  const rail = page.getByRole("group", { name: "Artist carousel" });
+  const featured = rail.getByRole("button", { name: "Artist 3", exact: true });
+  await featured.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await featured.click();
+  await expect(featured).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(() => rail.evaluate((element) => Math.abs(element.getBoundingClientRect().top - 12))).toBeLessThan(3);
+
+  const adjacent = rail.getByRole("button", { name: "Artist 4", exact: true });
+  await adjacent.click();
+  await expect(adjacent).toHaveAttribute("aria-expanded", "true");
+  await adjacent.click();
+  await expect(adjacent).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(() => page.evaluate((initial) => Math.abs(scrollY - initial), before)).toBeLessThan(3);
+});
+
+test("keeps the last artist track above the running player when scrolled into view", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Artist 3", exact: true }).click();
+  const panel = page.getByRole("region", { name: "Tracks", exact: true });
+  await panel.getByRole("button", { name: "Play “Track 3.1”" }).click();
+  const last = panel.getByRole("button", { name: "Play “Track 3.3”" });
+  await last.evaluate((element) => element.scrollIntoView({ block: "end", behavior: "instant" }));
+  await expect.poll(() => last.evaluate((element) => {
+    const player = document.querySelector("[data-site-player]")!.getBoundingClientRect();
+    return Math.ceil(element.getBoundingClientRect().bottom - player.top);
+  })).toBeLessThanOrEqual(1);
+});
+
 test("serves byte ranges for preview audio and keeps catalog files private", async ({ request }) => {
   const audio = "/catalog-preview/sample.wav";
   const partial = await request.get(audio, { headers: { Range: "bytes=0-43" } });

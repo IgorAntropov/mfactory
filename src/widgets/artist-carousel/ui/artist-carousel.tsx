@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Artist } from "@/entities/catalog";
 import { cn } from "@/shared/lib/cn";
+import { useArtistDrawerScroll } from "../model/use-artist-drawer-scroll";
 import { useArtistRail } from "../model/use-artist-rail";
 import styles from "./artist-carousel.module.css";
 import { TrackDialog, type TrackSelection } from "./track-dialog";
@@ -20,6 +21,7 @@ export function ArtistCarousel({ artists, featuredIndex, direction }: {
   const [expanded, setExpanded] = useState(false);
   const [selection, setSelection] = useState<TrackSelection | null>(null);
   const { railRef, active, select, onKeyDown } = useArtistRail(artists.length, featuredIndex, direction);
+  const { drawer, scrollForDrawer } = useArtistDrawerScroll(railRef);
   const artist = artists[active];
   if (!artist) return null;
 
@@ -50,8 +52,10 @@ export function ArtistCarousel({ artists, featuredIndex, direction }: {
               aria-controls="artist-tracks"
               aria-expanded={expanded && index === active}
               onClick={() => {
-                setExpanded(index !== active || !expanded);
+                const open = index !== active || !expanded;
+                setExpanded(open);
                 select(index);
+                scrollForDrawer(open);
               }}
             >
               <span className={styles["artist-card"]}>
@@ -67,7 +71,7 @@ export function ArtistCarousel({ artists, featuredIndex, direction }: {
           ))}
         </div>
       </div>
-      <div className={cn(styles.drawer, expanded && styles.open)} id="artist-tracks">
+      <div className={cn(styles.drawer, expanded && styles.open)} id="artist-tracks" ref={drawer}>
         <div className={styles["drawer-inner"]} inert={!expanded}>
           <section className={cn(styles["track-panel"], styles.wrap)} aria-labelledby="artist-tracks-title">
             <TrackPanel key={artist.id} artist={artist} open={(track, opener) => setSelection({ artist, track, opener })} />

@@ -103,7 +103,7 @@
 .artist[aria-current="true"] .artist-cue, .artist:focus-visible .artist-cue { opacity: 1; }
 .artist[aria-expanded="true"] .artist-cue { transform: rotate(180deg); }
 
-.drawer { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows .48s cubic-bezier(.22, 1, .36, 1); }
+.drawer { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; overflow-anchor: none; transition: grid-template-rows .48s cubic-bezier(.22, 1, .36, 1); }
 .drawer.open { grid-template-rows: 1fr; }
 .drawer-inner { min-block-size: 0; overflow: clip; }
 .track-panel { padding: clamp(1rem, 2.5vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; }
