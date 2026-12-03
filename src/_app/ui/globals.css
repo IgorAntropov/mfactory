@@ -1,10 +1,79 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-main {
-  max-inline-size: 64rem;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 5vw, 4rem);
+:root {
+  color-scheme: dark;
+  --font-body: system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --radius: 0.5rem;
+  --background: #111215;
+  --foreground: #f5f5f7;
+  --card: #1a1c21;
+  --card-foreground: var(--foreground);
+  --popover: #20232a;
+  --popover-foreground: var(--foreground);
+  --primary: #67e8d1;
+  --primary-foreground: #0e1616;
+  --secondary: #282b33;
+  --secondary-foreground: var(--foreground);
+  --muted: #202229;
+  --muted-foreground: #a7adb9;
+  --accent: #263634;
+  --accent-foreground: #e2fbf6;
+  --destructive: #f87171;
+  --destructive-foreground: #221213;
+  --border: #343840;
+  --input: #646a77;
+  --ring: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="button"],
+  [data-slot="sheet-overlay"],
+  [data-slot="sheet-content"],
+  [data-slot="slider-thumb"],
+  [data-slot="tooltip-content"] {
+    animation: none;
+    transition: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
 }
