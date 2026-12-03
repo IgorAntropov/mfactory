@@ -116,7 +116,7 @@ export function LanguagePicker({ locale, locales, label, preferenceHref, prefere
             ))}
           </form>
         )}
-        <Link href={preferenceHref} className="mt-1 flex min-h-11 items-center rounded-b-md border-t px-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+        <Link href={preferenceHref} prefetch={staticPages ? false : undefined} className="mt-1 flex min-h-11 items-center rounded-b-md border-t px-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
           {preferenceLabel}
         </Link>
       </div>
